@@ -1,0 +1,1198 @@
+<!DOCTYPE html>
+<html lang="en-IN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#172554">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" href="icons/icon-192.png">
+<link rel="apple-touch-icon" href="icons/apple-touch-icon.png">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<title>Property Beka Guru</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Geist:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+/* VOICE: a funded proptech startup's first public beta; calm, precise, information-dense.
+   IDEA: the city map is the product; every home is a price pin you can walk to.
+   PICTURE: a live stylised map of Bengaluru with price pins, on the first screen and in discovery.
+   COLOUR and TYPE: deep navy #172554, blue #2563EB, off-white #F8FAFC; Geist throughout.
+   LAYOUT: compact hero beside the map, split list/map discovery, app-style bottom bar on phones. */
+:root{color-scheme:light dark;--bg:light-dark(#F8FAFC,#0B1120);--sf:light-dark(#FFFFFF,#111A2E);--sf2:light-dark(#F1F5F9,#16213A);--ink:light-dark(#0F172A,#E2E8F0);--mut:light-dark(#5B6B82,#94A3B8);--line:light-dark(#E2E8F0,#24314D);--pri:light-dark(#172554,#2563EB);--prih:light-dark(#1E3A8A,#1D4ED8);--acc:light-dark(#2563EB,#60A5FA);--accs:light-dark(#EFF6FF,#15254A);--ok:light-dark(#15803D,#4ADE80);--oks:light-dark(#F0FDF4,#0F2A1C);--warn:light-dark(#B45309,#FBBF24);--warns:light-dark(#FFFBEB,#2B2210);--bad:light-dark(#B91C1C,#F87171);--bads:light-dark(#FEF2F2,#2E1518);--land:light-dark(#ECEFE7,#121B2B);--water:light-dark(#BCD5EE,#1A3354);--park:light-dark(#D5E3C9,#16301F);--road:light-dark(#FFFFFF,#2B3854);--roadE:light-dark(#D3D9E1,#0A101C);--maj:light-dark(#FCE9BC,#3A4767);--sh:0 1px 2px rgb(15 23 42/.06),0 6px 20px rgb(15 23 42/.08)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+[hidden]{display:none!important}
+html{scroll-padding-top:72px}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Geist,ui-sans-serif,system-ui,-apple-system,"Segoe UI",sans-serif;overflow-x:clip;-webkit-font-smoothing:antialiased}
+h1,h2,h3{line-height:1.15;margin:0;text-wrap:balance;letter-spacing:-.01em}
+a{color:inherit}button,input,select,textarea{font:inherit;color:inherit}
+:focus-visible{outline:2px solid var(--acc);outline-offset:2px}
+.ic{width:18px;height:18px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round;flex:none}
+.wrap{max-width:1240px;margin:0 auto;padding:0 max(4vw,16px)}
+.mut{color:var(--mut)}.small{font-size:13.5px}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important;scroll-behavior:auto!important}}
+</style>
+</head>
+<body>
+<style>
+.hdr{position:sticky;top:0;z-index:40;background:color-mix(in srgb,var(--sf) 92%,transparent);backdrop-filter:blur(10px);border-bottom:1px solid var(--line)}
+.hdr-in{display:flex;align-items:center;gap:24px;height:60px;max-width:1440px;margin:0 auto;padding:0 max(3vw,16px)}
+.logo{display:flex;align-items:center;gap:8px;text-decoration:none;font-weight:700;font-size:20px;letter-spacing:-.02em}
+.logo svg{width:28px;height:28px}.logo .pt{fill:var(--pri)}
+.proto{font-size:11.5px;font-weight:500;color:var(--mut);border:1px solid var(--line);border-radius:4px;padding:1px 6px;letter-spacing:0}
+.nav{display:flex;gap:4px;margin-right:auto}
+.nav a,.nav button{background:none;border:0;padding:8px 12px;border-radius:6px;text-decoration:none;font-weight:500;color:var(--mut);cursor:pointer;font-size:15px}
+.nav a:hover,.nav button:hover{color:var(--ink);background:var(--sf2)}
+.nav .cur{color:var(--ink)}
+.acct{display:flex;align-items:center;gap:8px;position:relative}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:44px;padding:0 16px;border-radius:8px;border:1px solid var(--line);background:var(--sf);font-weight:600;font-size:15px;cursor:pointer;text-decoration:none;white-space:nowrap}
+.btn:hover{border-color:color-mix(in srgb,var(--mut) 45%,var(--line))}
+.btn.pri{background:var(--pri);border-color:var(--pri);color:#fff}.btn.pri:hover{background:var(--prih)}
+.btn.ghost{background:transparent}.btn.sm{min-height:36px;padding:0 12px;font-size:14px}
+.btn.danger{color:var(--bad)}.btn.full{width:100%}
+.btn[disabled]{opacity:.45;cursor:not-allowed}
+.av{display:inline-grid;place-items:center;width:32px;height:32px;border-radius:50%;background:var(--accs);color:var(--acc);font-weight:700;font-size:14px;flex:none}
+.menu{position:absolute;right:0;top:calc(100% + 8px);background:var(--sf);border:1px solid var(--line);border-radius:10px;box-shadow:var(--sh);min-width:220px;padding:6px;display:none}
+.menu.open{display:block}
+.menu a,.menu button{display:flex;width:100%;align-items:center;gap:10px;padding:10px 12px;border:0;background:none;text-align:left;border-radius:6px;cursor:pointer;text-decoration:none;font-size:15px}
+.menu a:hover,.menu button:hover{background:var(--sf2)}
+.menu hr{border:0;border-top:1px solid var(--line);margin:6px 0}
+.menu .who{padding:8px 12px 10px;font-size:13.5px;color:var(--mut)}
+.bnav{display:none}
+@media(max-width:820px){.proto{display:none}}
+@media(max-width:420px){.logo{font-size:17px}.logo svg{width:24px;height:24px}}
+@media(max-width:820px){.nav{display:none}.hdr-in{gap:12px;justify-content:space-between}.hide-m{display:none!important}
+ .bnav{display:grid;grid-template-columns:repeat(4,1fr);position:fixed;inset:auto 0 0 0;z-index:45;background:var(--sf);border-top:1px solid var(--line);padding-bottom:env(safe-area-inset-bottom)}
+ .bnav a,.bnav button{display:flex;flex-direction:column;align-items:center;gap:2px;padding:9px 0 8px;font-size:11.5px;font-weight:500;color:var(--mut);text-decoration:none;background:none;border:0;cursor:pointer;min-height:56px}
+ .bnav .cur{color:var(--acc)}
+ body{padding-bottom:64px}}
+</style>
+<header class="hdr"><div class="hdr-in">
+ <a class="logo" href="#home" aria-label="Property Beka Guru home"><svg viewBox="0 0 32 32" aria-hidden="true"><path class="pt" d="M16 2C9.4 2 4 7.2 4 13.6 4 22 16 30 16 30s12-8 12-16.4C28 7.2 22.6 2 16 2z"/><path d="M9.5 15.6 16 9.8l6.5 5.8V21.5h-4.2v-3.8h-4.6v3.8H9.5z" fill="#fff"/></svg><span class="lname">Property Beka Guru</span> <span class="proto">Prototype</span></a>
+ <nav class="nav" aria-label="Main"><button data-act="nav" data-v="rent" id="nv-rent">Rent</button><button data-act="nav" data-v="sale" id="nv-sale">Buy</button><a href="#post" id="nv-post">Post property</a></nav>
+ <div class="acct" id="acct"></div>
+</div></header>
+<nav class="bnav" aria-label="App"><a href="#search" id="bn-search"><span id="bni-s"></span>Explore</a><button data-act="tab-saved" id="bn-saved"><span id="bni-h"></span>Saved</button><a href="#post" id="bn-post"><span id="bni-p"></span>Post</a><a href="#dashboard" id="bn-dash"><span id="bni-u"></span>Account</a></nav>
+
+<style>
+.band{padding:clamp(32px,5vw,64px) 0}
+.hero{background:var(--sf);border-bottom:1px solid var(--line);padding:clamp(24px,4vw,48px) 0}
+.hero-in{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.05fr);gap:clamp(24px,4vw,56px);align-items:stretch}
+.hero h1{font-size:clamp(34px,4.6vw,50px);line-height:1.05;margin-bottom:14px}
+.hero h1 span{color:var(--mut)}
+.hero p.lead{font-size:17px;color:var(--mut);max-width:520px;margin:0 0 24px}
+.hs{background:var(--sf);border:1px solid var(--line);border-radius:12px;box-shadow:var(--sh);padding:16px;display:grid;gap:12px}
+.hs-row{display:grid;grid-template-columns:1fr 1fr 1fr;gap:10px}
+.hs label{display:grid;gap:4px;font-size:13.5px;font-weight:500;color:var(--mut)}
+.hint{margin:14px 0 0;font-size:14px;color:var(--mut)}.hint button{background:none;border:0;padding:4px 2px;color:var(--acc);cursor:pointer;font-weight:500}
+.hero-map{position:relative;min-height:420px;border-radius:12px;overflow:hidden;border:1px solid var(--line)}
+.hero-map .mapbox{position:absolute;inset:0}
+.hm-cap{position:absolute;left:12px;top:12px;z-index:5;background:var(--sf);border:1px solid var(--line);border-radius:8px;padding:8px 12px;font-size:13.5px;box-shadow:var(--sh)}
+.hm-cap b{font-size:15px}
+@media(max-width:820px){.hero-in{grid-template-columns:1fr}.hero-map{min-height:300px;order:2}.hs-row{grid-template-columns:1fr}}
+.sec-h{display:flex;align-items:end;justify-content:space-between;gap:16px;margin-bottom:20px;flex-wrap:wrap}
+.sec-h h2{font-size:clamp(24px,2.6vw,32px)}
+.sec-h a{color:var(--acc);font-weight:600;text-decoration:none}
+.rail{display:grid;grid-auto-flow:column;grid-auto-columns:minmax(260px,300px);gap:16px;overflow-x:auto;scroll-snap-type:x mandatory;padding-bottom:8px}
+.rail>*{scroll-snap-align:start}
+.locs{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,270px),1fr));border-top:1px solid var(--line)}
+.locs button{display:grid;grid-template-columns:1fr auto;gap:2px 12px;text-align:left;background:none;border:0;border-bottom:1px solid var(--line);padding:16px 8px;cursor:pointer;align-items:center}
+.locs button:hover{background:var(--sf)}
+.locs b{font-size:17px}.locs small{color:var(--mut);font-size:13.5px;grid-column:1}.locs .rt{grid-row:1/3;grid-column:2;text-align:right;font-weight:600;font-variant-numeric:tabular-nums;white-space:nowrap}
+.locs .rt small{display:block;font-weight:400}
+.how{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:clamp(16px,3vw,40px)}
+.how h3{font-size:18px;margin-bottom:6px}.how p{margin:0;color:var(--mut)}
+.how div{border-top:2px solid var(--ink);padding-top:14px}
+@media(max-width:700px){.how{grid-template-columns:1fr}}
+.cta{background:var(--pri);color:#fff}
+.cta .wrap{display:flex;align-items:center;justify-content:space-between;gap:24px;flex-wrap:wrap}
+.cta h2{font-size:clamp(24px,3vw,34px)}.cta p{margin:6px 0 0;opacity:.8;max-width:560px}
+.cta .btn{background:#fff;color:#172554;border-color:#fff}
+footer{border-top:1px solid var(--line);padding:28px 0 36px;font-size:14px;color:var(--mut)}
+footer .wrap{display:flex;gap:16px 32px;flex-wrap:wrap;justify-content:space-between}
+</style>
+<style>
+.card{position:relative;background:var(--sf);border:1px solid var(--line);border-radius:10px;overflow:hidden;display:flex;flex-direction:column;transition:border-color .15s,box-shadow .15s}
+.card.sel{cursor:pointer}
+.card:hover{box-shadow:var(--sh)}
+.card.on{border-color:var(--acc);box-shadow:0 0 0 1px var(--acc)}
+.ph{position:relative;aspect-ratio:4/3;background:var(--sf2)}
+.ph{overflow:hidden}.ph img{width:100%;height:100%;object-fit:cover;display:block;transition:scale .5s ease}
+.card:hover .ph img{scale:1.04}
+.grid>.card,.rail>.card{animation:rise .4s ease-out both;animation-delay:calc(var(--i,0)*35ms)}
+@keyframes rise{from{opacity:0;translate:0 12px}}
+#app.enter>*{animation:rise .32s ease-out both}
+.cm{display:flex;gap:6px;align-items:center;font-size:13.5px;color:var(--acc);font-weight:500;margin:4px 0 0}
+.cm .ic{width:15px;height:15px}
+.fav.beat .ic{animation:beat .4s}@keyframes beat{40%{scale:1.4}}
+.tag{position:absolute;left:10px;top:10px;background:rgb(15 23 42/.78);color:#fff;font-size:12px;font-weight:500;padding:3px 8px;border-radius:4px}
+.tag.st{position:static;display:inline-block}
+.fav{position:absolute;right:8px;top:8px;width:40px;height:40px;border-radius:50%;border:0;background:rgb(255 255 255/.92);color:#0F172A;display:grid;place-items:center;cursor:pointer}
+.fav.on{color:#DC2626}.fav.on .ic{fill:currentColor}
+.cb{padding:12px 14px 14px;display:grid;gap:3px}
+.pr{font-weight:700;font-size:18px;font-variant-numeric:tabular-nums;white-space:nowrap}
+.pr span{font-weight:400;color:var(--mut);font-size:13.5px;margin-left:6px}
+.cb h3{font-size:15px;font-weight:600;line-height:1.35}
+.cb h3 a{text-decoration:none}.cb h3 a:hover{text-decoration:underline}
+.cb .loc{margin:0;color:var(--mut);font-size:14px}
+.facts{margin:4px 0 0;font-size:14px;display:flex;flex-wrap:wrap;gap:2px 10px}
+.facts span+span::before{content:"·";margin-right:10px;color:var(--mut)}
+.onmap{justify-self:start;margin-top:6px;background:none;border:0;padding:6px 0;color:var(--acc);font-weight:500;font-size:14px;display:inline-flex;gap:6px;align-items:center;cursor:pointer}
+@media(max-width:899px){.onmap{display:none}}
+</style>
+<style>
+.srch{display:flex;flex-direction:column;height:calc(100dvh - 61px)}
+.tb{background:var(--sf);border-bottom:1px solid var(--line);padding:10px max(2vw,12px);display:grid;gap:8px;z-index:20}
+.tb-row{display:flex;gap:8px;align-items:center;flex-wrap:wrap}
+.tbx{display:flex;gap:8px;align-items:center;flex-wrap:wrap}
+.seg{display:inline-flex;border:1px solid var(--line);border-radius:8px;padding:3px;background:var(--sf2);gap:2px}
+.seg button{border:0;background:none;padding:0 12px;min-height:36px;border-radius:6px;font-weight:500;font-size:14.5px;cursor:pointer;color:var(--mut);white-space:nowrap}
+.seg button[aria-pressed=true]{background:var(--sf);color:var(--ink);box-shadow:0 1px 2px rgb(15 23 42/.12)}
+select,input[type=text],input[type=search],input[type=number],input[type=date],input[type=tel],textarea{min-height:44px;border:1px solid var(--line);border-radius:8px;background:var(--sf);padding:0 12px;font-size:16px;width:100%}
+textarea{padding:10px 12px;min-height:110px;resize:vertical;line-height:1.5}
+.tbx select{width:auto;min-height:42px;font-size:15px}
+.loc-in{position:relative;flex:1 1 260px;max-width:420px}
+.loc-in>.ic{position:absolute;left:12px;top:13px;color:var(--mut)}
+.loc-in input{padding-left:38px}
+.sug{position:absolute;left:0;right:0;top:calc(100% + 4px);background:var(--sf);border:1px solid var(--line);border-radius:10px;box-shadow:var(--sh);list-style:none;margin:0;padding:6px;z-index:60;max-height:320px;overflow:auto}
+.sug li{padding:10px 12px;border-radius:6px;cursor:pointer;display:flex;justify-content:space-between;gap:10px}
+.sug li[aria-selected=true],.sug li:hover{background:var(--sf2)}
+.sug li small{color:var(--mut)}
+.sug .sf{cursor:default;font-size:12.5px;color:var(--mut);padding:8px 12px 4px}.sug .sf:hover{background:none}
+.cnt{display:inline-grid;place-items:center;min-width:20px;height:20px;border-radius:10px;background:var(--pri);color:#fff;font-size:12px;padding:0 6px}
+.chips{display:flex;gap:6px;flex-wrap:wrap;align-items:center;font-size:14px}
+.chip{display:inline-flex;align-items:center;gap:4px;border:1px solid var(--line);border-radius:999px;padding:2px 4px 2px 10px;background:var(--sf2);font-size:13.5px}
+.chip button{border:0;background:none;width:24px;height:24px;display:grid;place-items:center;cursor:pointer;border-radius:50%;color:var(--mut)}
+.chips .rc{font-weight:600;margin-right:6px}
+.split{flex:1;min-height:0;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.1fr)}
+.res{overflow:auto;padding:16px max(2vw,12px) 40px}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:16px}
+.mapwrap{position:relative;border-left:1px solid var(--line)}
+.mapwrap .mapbox{position:absolute;inset:0}
+.area-btn{position:absolute;top:14px;left:50%;transform:translateX(-50%);z-index:8;box-shadow:var(--sh)}
+.prev{position:absolute;left:16px;bottom:16px;width:min(360px,calc(100% - 32px));background:var(--sf);border:1px solid var(--line);border-radius:12px;box-shadow:var(--sh);z-index:9;padding:12px;display:grid;gap:10px;max-height:calc(100% - 32px);overflow:auto}
+.prev .x{position:absolute;right:6px;top:6px;width:36px;height:36px;border:0;border-radius:50%;background:var(--sf);display:grid;place-items:center;cursor:pointer;z-index:2}
+.pv{display:grid;grid-template-columns:120px 1fr;gap:12px;text-decoration:none;align-items:start;padding-right:28px}
+.pv img{width:120px;aspect-ratio:4/3;object-fit:cover;border-radius:8px;display:block}
+.pv b{display:block;font-size:14.5px;line-height:1.3;margin:2px 0}.pv span{font-size:13.5px;color:var(--mut)}
+.prow{display:grid;grid-template-columns:72px 1fr;gap:10px;align-items:center;background:none;border:0;border-top:1px solid var(--line);padding:8px 0;text-align:left;cursor:pointer;width:100%}
+.prow img{width:72px;aspect-ratio:4/3;object-fit:cover;border-radius:6px}
+.prow b{display:block;font-size:15px}.prow span{font-size:13.5px;color:var(--mut)}
+.back{justify-self:start;background:none;border:0;color:var(--acc);font-weight:500;display:inline-flex;gap:4px;align-items:center;padding:4px 0;cursor:pointer}
+.empty{border:1px dashed var(--line);border-radius:12px;padding:32px 20px;text-align:center;color:var(--mut)}
+.empty h3{color:var(--ink);font-size:18px;margin-bottom:6px}
+.mtoggle{display:none}
+@media(max-width:899px){
+ .srch{height:calc(100dvh - 61px - 64px)}
+ .split{grid-template-columns:1fr;position:relative}
+ .mapwrap{display:none;border:0}
+ .show-map .mapwrap{display:block;position:absolute;inset:0}
+ .show-map .res{visibility:hidden}
+ .mtoggle{display:inline-flex;position:fixed;left:50%;transform:translateX(-50%);bottom:76px;z-index:30;border-radius:999px;box-shadow:var(--sh);background:var(--pri);color:#fff;border-color:var(--pri)}
+ .tbx{flex-wrap:nowrap;overflow-x:auto;width:100%;padding-bottom:2px}
+ .tbx>*{flex:none}
+ .tbx [data-act=filters]{order:-1}
+ .srch:has(#prev:not([hidden])) .mtoggle{display:none}
+ .loc-in{max-width:none}
+ .prev{left:0;right:0;bottom:0;width:auto;border-radius:16px 16px 0 0;max-height:70%;padding:18px 16px 16px;animation:up .2s ease-out}
+ .prev::before{content:"";position:absolute;top:7px;left:50%;width:40px;height:4px;border-radius:2px;background:var(--line);transform:translateX(-50%)}
+}
+@keyframes up{from{transform:translateY(30px);opacity:0}}
+</style>
+<style>
+.map{overflow:hidden;background:var(--land);touch-action:none;cursor:grab;user-select:none;-webkit-user-select:none}
+.map:active{cursor:grabbing}
+.msvg{position:absolute;inset:0;width:100%;height:100%;display:block}
+.msvg polyline{fill:none;vector-effect:non-scaling-stroke;stroke-linecap:round;stroke-linejoin:round}
+.m-land{fill:var(--land)}.m-park{fill:var(--park)}.m-lk{fill:var(--water)}
+.m-re{stroke:var(--roadE)}.m-rd{stroke:var(--road)}.m-maj{stroke:var(--maj)}.m-st{stroke:var(--road);opacity:.9}
+.msvg:not(.zin) .m-st{display:none}
+.mlab span{position:absolute;transform:translate(-50%,-50%);font-size:12px;font-weight:600;color:color-mix(in srgb,var(--mut) 80%,transparent);white-space:nowrap;pointer-events:none;letter-spacing:.01em;text-shadow:0 0 3px var(--land),0 0 3px var(--land)}
+.mpins{position:absolute;inset:0;pointer-events:none}
+.pin{position:absolute;pointer-events:auto;translate:-50% calc(-100% - 7px);transition:scale .15s ease,background-color .15s;background:var(--sf);color:var(--ink);border:1px solid color-mix(in srgb,var(--ink) 18%,transparent);border-radius:999px;padding:4px 10px;font-weight:700;font-size:13px;white-space:nowrap;cursor:pointer;box-shadow:0 2px 6px rgb(15 23 42/.18);font-variant-numeric:tabular-nums;min-height:28px}
+.pin::after{content:"";position:absolute;left:50%;bottom:-6px;width:10px;height:10px;background:inherit;border-right:inherit;border-bottom:inherit;transform:translateX(-50%) rotate(45deg)}
+.pin.hov{background:var(--accs);border-color:var(--acc);color:var(--acc);z-index:2}
+.pin.on{background:var(--pri);border-color:var(--pri);color:#fff;z-index:3;scale:1.1}
+.pin:hover{scale:1.07;z-index:4}
+.clu{position:absolute;pointer-events:auto;translate:-50% calc(-100% - 2px);transition:scale .15s ease;width:36px;height:36px;border-radius:50%;background:var(--pri);color:#fff;border:3px solid color-mix(in srgb,var(--sf) 85%,transparent);font-weight:700;font-size:14px;cursor:pointer;box-shadow:0 2px 8px rgb(15 23 42/.25)}
+.clu.hov{background:var(--acc)}.clu:hover{scale:1.1}
+.pop{animation:pop .42s cubic-bezier(.2,1.5,.4,1) both}@keyframes pop{from{scale:.2;opacity:0}}
+.mrings{position:absolute;inset:0;pointer-events:none}
+.ring{position:absolute;translate:-50% -50%;border-radius:50%;border:1.5px dashed color-mix(in srgb,var(--acc) 70%,transparent);background:color-mix(in srgb,var(--acc) 5%,transparent)}
+.ring span{position:absolute;top:-11px;left:50%;translate:-50% 0;background:var(--sf);color:var(--acc);font-size:11.5px;font-weight:600;padding:1px 7px;border-radius:999px;border:1px solid color-mix(in srgb,var(--acc) 40%,transparent);white-space:nowrap}
+.hub{position:absolute;translate:-50% -50%;width:34px;height:34px;border-radius:9px;background:var(--acc);color:#fff;display:grid;place-items:center;box-shadow:0 0 0 5px color-mix(in srgb,var(--acc) 22%,transparent);animation:hubp 2.4s ease-in-out infinite}
+@keyframes hubp{50%{box-shadow:0 0 0 10px color-mix(in srgb,var(--acc) 8%,transparent)}}.clu.on{outline:3px solid var(--acc);outline-offset:1px}
+.pin-pick{position:absolute;pointer-events:auto;transform:translate(-50%,-100%);width:40px;height:48px;cursor:grab;color:#fff;display:grid;place-items:center;padding-bottom:10px;touch-action:none}
+.pin-pick::before{content:"";position:absolute;inset:0;background:var(--pri);clip-path:path("M20 0C9 0 0 8.6 0 19.4 0 33 20 48 20 48s20-15 20-28.6C40 8.6 31 0 20 0z")}
+.pin-pick .ic{position:relative;width:18px;height:18px}
+.approx{position:absolute;transform:translate(-50%,-50%);border-radius:50%;background:color-mix(in srgb,var(--acc) 18%,transparent);border:2px solid var(--acc)}
+.mctl{position:absolute;right:12px;top:12px;display:grid;gap:6px;z-index:6}
+.mctl button{width:40px;height:40px;border-radius:8px;border:1px solid var(--line);background:var(--sf);display:grid;place-items:center;cursor:pointer;box-shadow:0 1px 3px rgb(15 23 42/.12)}
+.mnote{position:absolute;right:8px;bottom:6px;z-index:6;font-size:11.5px;color:var(--mut);background:color-mix(in srgb,var(--sf) 85%,transparent);padding:2px 6px;border-radius:4px;pointer-events:none}
+</style>
+<style>
+.det{padding-top:16px;padding-bottom:48px}
+.back-l{display:inline-flex;align-items:center;gap:4px;text-decoration:none;color:var(--mut);font-weight:500;padding:6px 0;margin-bottom:8px}
+.note{border:1px solid var(--line);background:var(--sf2);border-radius:8px;padding:10px 14px;font-size:14.5px;margin-bottom:12px}
+.note.warn{background:var(--warns);border-color:color-mix(in srgb,var(--warn) 30%,transparent)}
+.note.bad{background:var(--bads);border-color:color-mix(in srgb,var(--bad) 30%,transparent)}
+.gal{position:relative;border-radius:12px;overflow:hidden;background:var(--sf2)}
+.gal-s{display:flex;overflow-x:auto;scroll-snap-type:x mandatory;scrollbar-width:none}
+.gal-s::-webkit-scrollbar{display:none}
+.gal-s img{flex:0 0 100%;width:100%;height:clamp(260px,46vw,500px);object-fit:cover;scroll-snap-align:start;display:block}
+@media(min-width:900px){.gal-s img{flex-basis:66.6%}}
+.gal-b{position:absolute;top:50%;transform:translateY(-50%);width:44px;height:44px;border-radius:50%;border:0;background:rgb(255 255 255/.92);color:#0F172A;display:grid;place-items:center;cursor:pointer;box-shadow:var(--sh)}
+.gal-b.l{left:12px}.gal-b.r{right:12px}
+.gal-c{position:absolute;right:12px;bottom:12px;background:rgb(15 23 42/.78);color:#fff;font-size:13px;padding:3px 10px;border-radius:999px}
+.det-g{display:grid;grid-template-columns:minmax(0,1fr) 360px;gap:clamp(24px,4vw,48px);margin-top:24px;align-items:start}
+@media(max-width:900px){.det-g{grid-template-columns:1fr}}
+.det-m h1{font-size:clamp(26px,3vw,34px)}
+.det-m .loc{display:flex;align-items:center;gap:6px;color:var(--mut);margin:8px 0 18px}
+.det-m h2{font-size:20px;margin:32px 0 12px}
+.kf{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:0;border:1px solid var(--line);border-radius:10px;overflow:hidden;background:var(--sf)}
+.kf div{padding:12px 14px;border-right:1px solid var(--line);border-bottom:1px solid var(--line);margin:0 -1px -1px 0}
+.kf small{display:block;color:var(--mut);font-size:13px}.kf b{font-size:15.5px}
+.desc{white-space:pre-line;margin:0;max-width:68ch}
+.amen{list-style:none;padding:0;margin:0;display:grid;grid-template-columns:repeat(auto-fill,minmax(200px,1fr));gap:10px 20px}
+.amen li{display:flex;gap:10px;align-items:center}
+.amen .ic{color:var(--acc)}
+.mapbox.sm{position:relative;height:320px;border-radius:12px;border:1px solid var(--line)}
+.det-a{position:sticky;top:76px;display:grid;gap:12px}
+.pbox{background:var(--sf);border:1px solid var(--line);border-radius:12px;padding:18px;display:grid;gap:12px}
+.pbig{font-size:30px;font-weight:700;font-variant-numeric:tabular-nums;line-height:1.1}
+.pbig span{font-size:15px;font-weight:400;color:var(--mut)}
+.rows{display:grid;gap:0;font-size:14.5px}
+.rows div{display:flex;justify-content:space-between;gap:12px;padding:7px 0;border-top:1px solid var(--line)}
+.rows div span:last-child{font-weight:600;text-align:right;font-variant-numeric:tabular-nums}
+.acts2{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.owner{background:var(--sf);border:1px solid var(--line);border-radius:12px;padding:16px;display:grid;grid-template-columns:auto 1fr;gap:4px 12px;align-items:center;font-size:14.5px}
+.owner .av{width:44px;height:44px;font-size:17px;grid-row:1/3}
+.vf{display:inline-flex;align-items:center;gap:4px;color:var(--ok);font-size:13.5px;font-weight:600}
+.owner p{grid-column:1/-1;margin:8px 0 0;color:var(--mut);font-size:13.5px}
+.lnk{background:none;border:0;color:var(--mut);display:inline-flex;gap:6px;align-items:center;font-size:14px;cursor:pointer;padding:8px 0;justify-self:start}
+.lnk:hover{color:var(--ink)}
+.sim{margin-top:48px}.sim h2{font-size:22px;margin-bottom:16px}
+.pagecenter{padding:72px 0;text-align:center;display:grid;gap:12px;justify-items:center}
+.pagecenter h1{font-size:28px}
+</style>
+<style>
+.post{padding-top:24px;padding-bottom:48px;max-width:880px}
+.post-h h1{font-size:clamp(26px,3vw,34px)}.post-h p{margin:6px 0 20px}
+.steps{list-style:none;display:grid;grid-template-columns:repeat(6,1fr);gap:6px;padding:0;margin:0 0 24px}
+.steps button{width:100%;border:0;background:none;padding:10px 0 0;border-top:3px solid var(--line);text-align:left;font-size:13.5px;font-weight:500;color:var(--mut);cursor:pointer}
+.steps .done button{border-color:var(--acc);color:var(--ink)}.steps .on button{border-color:var(--pri);color:var(--ink);font-weight:700}
+.steps button[disabled]{cursor:default}
+@media(max-width:600px){.steps button{font-size:0}.steps .on button{font-size:13.5px}.steps{grid-template-columns:repeat(6,1fr)}}
+.fs{background:var(--sf);border:1px solid var(--line);border-radius:12px;padding:clamp(16px,3vw,28px);display:grid;gap:18px}
+.fs h2{font-size:20px}
+.fr{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,200px),1fr));gap:16px}
+.fld{display:grid;gap:6px;align-content:start}
+.fld>label,.fld>.lb{font-size:14.5px;font-weight:600}
+.fld .hl{font-size:13.5px;color:var(--mut);margin:0}
+.fld .err{font-size:13.5px;color:var(--bad);margin:0;font-weight:500}
+.fld.bad input,.fld.bad select,.fld.bad textarea{border-color:var(--bad)}
+.priv{display:inline-flex;align-items:center;gap:4px;font-size:12.5px;font-weight:500;color:var(--warn);margin-left:6px}
+.radios{display:flex;flex-wrap:wrap;gap:8px}
+.radios label{display:flex;align-items:center;gap:8px;border:1px solid var(--line);border-radius:8px;padding:0 14px;min-height:44px;cursor:pointer;font-weight:500;font-size:15px}
+.radios label:has(input:checked){border-color:var(--acc);background:var(--accs)}
+.radios input{accent-color:var(--acc);width:16px;height:16px}
+.checks{display:grid;grid-template-columns:repeat(auto-fill,minmax(190px,1fr));gap:8px}
+.checks label{display:flex;align-items:center;gap:10px;min-height:44px;border:1px solid var(--line);border-radius:8px;padding:0 12px;cursor:pointer;font-size:15px}
+.checks label:has(input:checked){border-color:var(--acc);background:var(--accs)}
+.checks input,.consent input{accent-color:var(--acc);width:18px;height:18px;flex:none}
+.consent{display:flex;gap:12px;align-items:flex-start;border:1px solid var(--line);border-radius:10px;padding:14px;cursor:pointer}
+.consent span{font-size:14.5px}.consent b{display:block}
+.pmap{position:relative;height:380px;border-radius:12px;border:1px solid var(--line)}
+.coords{font-size:14px;display:flex;flex-wrap:wrap;gap:8px 16px;align-items:center;justify-content:space-between}
+.drop{border:2px dashed var(--line);border-radius:12px;padding:28px 16px;display:grid;justify-items:center;gap:6px;text-align:center;cursor:pointer;color:var(--mut)}
+.drop b{color:var(--ink)}.drop .ic{width:28px;height:28px;color:var(--acc)}
+.drop.over{border-color:var(--acc);background:var(--accs)}
+.thumbs{list-style:none;padding:0;margin:0;display:grid;grid-template-columns:repeat(auto-fill,minmax(160px,1fr));gap:12px}
+.thumbs li{position:relative;border:1px solid var(--line);border-radius:10px;overflow:hidden;background:var(--sf2)}
+.thumbs li.dragging{opacity:.4}
+.thumbs img{width:100%;aspect-ratio:4/3;object-fit:cover;display:block}
+.tacts{display:flex;justify-content:space-between;gap:2px;padding:4px}
+.tacts button{min-height:36px;min-width:36px;border:0;background:none;border-radius:6px;cursor:pointer;display:grid;place-items:center;font-size:13px;font-weight:500;color:var(--ink)}
+.tacts button:hover{background:var(--sf)}.tacts button[disabled]{opacity:.3}
+.post-f{display:flex;justify-content:space-between;align-items:center;gap:12px;margin-top:16px;position:sticky;bottom:0;background:var(--bg);padding:12px 0}
+@media(max-width:820px){.post-f{bottom:64px}}
+.rv{display:grid;gap:0}
+.rv section{border-top:1px solid var(--line);padding:16px 0;display:grid;grid-template-columns:140px 1fr auto;gap:12px;align-items:start}
+.rv h3{font-size:15px;color:var(--mut);font-weight:500}
+.rv dl{margin:0;display:grid;grid-template-columns:auto 1fr;gap:4px 16px;font-size:14.5px}.rv dt{color:var(--mut)}.rv dd{margin:0;font-weight:500}
+@media(max-width:600px){.rv section{grid-template-columns:1fr auto}.rv section>div{grid-column:1/-1}}
+.strip{display:flex;gap:8px;overflow-x:auto}.strip img{width:120px;aspect-ratio:4/3;object-fit:cover;border-radius:6px;flex:none}
+</style>
+<style>
+.dash{padding-top:24px;padding-bottom:48px}
+.dash-h{display:flex;justify-content:space-between;align-items:end;gap:16px;flex-wrap:wrap;margin-bottom:16px}
+.dash-h h1{font-size:clamp(24px,3vw,32px)}
+.tabs{display:flex;gap:4px;border-bottom:1px solid var(--line);margin-bottom:20px;overflow-x:auto}
+.tabs button{border:0;background:none;padding:12px 14px;font-weight:500;color:var(--mut);cursor:pointer;border-bottom:2px solid transparent;margin-bottom:-1px;white-space:nowrap;font-size:15px}
+.tabs button[aria-selected=true]{color:var(--ink);border-color:var(--pri)}
+.tabs .cnt{margin-left:6px}
+.stats{display:grid;grid-template-columns:repeat(auto-fill,minmax(160px,1fr));border:1px solid var(--line);border-radius:12px;background:var(--sf);overflow:hidden;margin-bottom:28px}
+.stats div{padding:16px 18px;border-right:1px solid var(--line);border-bottom:1px solid var(--line);margin:0 -1px -1px 0}
+.stats b{display:block;font-size:28px;font-variant-numeric:tabular-nums;line-height:1.2}.stats small{color:var(--mut);font-size:13.5px}
+.lst{display:grid;gap:12px}
+.li{display:grid;grid-template-columns:120px minmax(0,1fr) auto;gap:16px;background:var(--sf);border:1px solid var(--line);border-radius:12px;padding:12px;align-items:start}
+.li>img{width:120px;aspect-ratio:4/3;object-fit:cover;border-radius:8px}
+.li h3{font-size:16px}.li h3 a{text-decoration:none}.li h3 a:hover{text-decoration:underline}
+.li .meta{font-size:14px;color:var(--mut);margin:2px 0 8px}
+.li .perf{display:flex;flex-wrap:wrap;gap:4px 16px;font-size:13.5px;color:var(--mut)}.li .perf b{color:var(--ink);font-variant-numeric:tabular-nums}
+.li .acts{display:flex;flex-wrap:wrap;gap:6px;justify-content:flex-end;max-width:300px}
+@media(max-width:700px){.li{grid-template-columns:88px minmax(0,1fr)}.li>img{width:88px}.li .acts{grid-column:1/-1;justify-content:flex-start;max-width:none}}
+.stc{display:inline-block;font-size:12.5px;font-weight:600;border-radius:4px;padding:2px 8px;background:var(--sf2);color:var(--mut);white-space:nowrap}
+.stc.active,.stc.confirmed,.stc.verified,.stc.replied,.stc.resolved{background:var(--oks);color:var(--ok)}
+.stc.pending,.stc.new,.stc.requested,.stc.open{background:var(--warns);color:var(--warn)}
+.stc.rejected,.stc.removed,.stc.declined,.stc.suspended{background:var(--bads);color:var(--bad)}
+.msg{background:var(--sf);border:1px solid var(--line);border-radius:12px;padding:16px;display:grid;gap:10px}
+.msg-h{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;align-items:center}
+.msg-h a{font-weight:600;text-decoration:none}.msg-h a:hover{text-decoration:underline}
+.msg q{display:block;quotes:none;background:var(--sf2);border-radius:8px;padding:10px 12px;white-space:pre-line}
+.msg .rep{border-left:3px solid var(--acc);padding:6px 12px;white-space:pre-line}
+.msg form{display:grid;gap:8px}
+.msg .row{display:flex;gap:8px;flex-wrap:wrap}
+h2.sub{font-size:18px;margin:28px 0 12px}h2.sub:first-child{margin-top:0}
+table.t{width:100%;border-collapse:collapse;background:var(--sf);border:1px solid var(--line);border-radius:12px;overflow:hidden;font-size:14.5px}
+.t th,.t td{text-align:left;padding:10px 12px;border-bottom:1px solid var(--line);vertical-align:top}
+.t th{font-size:13px;color:var(--mut);font-weight:500;background:var(--sf2)}
+.t td.n{text-align:right;font-variant-numeric:tabular-nums}
+@media(max-width:600px){table.t{font-size:13.5px}.stack thead{display:none}.stack tr{display:grid;padding-block:10px;border-bottom:1px solid var(--line)}.stack td{display:flow-root;border:0;padding:3px 12px;padding-inline-start:8em;text-align:start}.stack td::before{content:attr(data-l);float:inline-start;width:7.5em;margin-inline-start:-8em;color:var(--mut)}.stack td:empty{display:none}}
+.acc-f{display:grid;gap:16px;max-width:560px}
+.reset{margin-top:40px;border-top:1px solid var(--line);padding-top:20px}
+</style>
+<style>
+.ov{position:fixed;inset:0;z-index:80;background:rgb(15 23 42/.5);display:grid;place-items:center;padding:16px;animation:fade .15s}
+.dlg{background:var(--sf);border-radius:14px;box-shadow:0 20px 60px rgb(15 23 42/.3);width:min(520px,100%);max-height:calc(100dvh - 32px);overflow:auto;padding:24px;position:relative;display:grid;gap:14px}
+.dlg h2{font-size:21px;padding-right:36px}
+.dlg .x{position:absolute;right:10px;top:10px;width:40px;height:40px;border:0;background:none;border-radius:50%;cursor:pointer;display:grid;place-items:center}
+.dlg .x:hover{background:var(--sf2)}
+.dlg form{display:grid;gap:14px}
+.dlg .ferr{color:var(--bad);font-size:14px;font-weight:500;margin:0}
+.dlg .fa{display:flex;justify-content:flex-end;gap:8px;flex-wrap:wrap}
+.hp{position:absolute;left:-9999px;width:1px;height:1px;overflow:hidden}
+@media(max-width:600px){.ov{place-items:end center;padding:0}.dlg{border-radius:16px 16px 0 0;width:100%;animation:up .2s ease-out}}
+@keyframes fade{from{opacity:0}}
+.personas{display:grid;gap:8px}
+.persona{display:flex;gap:12px;align-items:center;text-align:left;border:1px solid var(--line);border-radius:10px;background:var(--sf);padding:12px;cursor:pointer}
+.persona:hover{border-color:var(--acc)}.persona b{display:block}.persona small{color:var(--mut);font-size:13.5px}
+.fgrp{display:grid;gap:8px}.fgrp>b{font-size:15px}
+.toast{position:fixed;left:50%;bottom:24px;transform:translateX(-50%);z-index:90;background:#0F172A;color:#fff;padding:12px 18px;border-radius:10px;box-shadow:var(--sh);font-size:14.5px;max-width:min(560px,calc(100% - 32px));animation:up .2s ease-out}
+@media(max-width:820px){.toast{bottom:80px}}
+</style>
+
+<main id="app"><div class="wrap pagecenter"><p class="mut">Loading Property Beka Guru…</p></div></main>
+<div id="modal"></div>
+<div id="toast" aria-live="polite"></div>
+
+<script>
+{
+'use strict';
+/* ---------- utilities ---------- */
+const $=(s,r=document)=>r.querySelector(s), $$=(s,r=document)=>[...r.querySelectorAll(s)];
+const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const LS={get(k,d){try{const v=localStorage.getItem('embass.'+k);return v==null?d:JSON.parse(v)}catch(e){return d}},set(k,v){try{localStorage.setItem('embass.'+k,JSON.stringify(v));return true}catch(e){return false}},del(k){try{localStorage.removeItem('embass.'+k)}catch(e){}}};
+const pad=n=>String(n).padStart(2,'0');
+const ymd=d=>`${d.getFullYear()}-${pad(d.getMonth()+1)}-${pad(d.getDate())}`;
+const today=()=>ymd(new Date());
+const addDays=n=>{const d=new Date();d.setDate(d.getDate()+n);return ymd(d)};
+const parseYmd=s=>{const [y,m,d]=String(s).split('-').map(Number);return new Date(y,(m||1)-1,d||1)};
+const fmtDate=s=>parseYmd(s).toLocaleDateString('en-IN',{day:'numeric',month:'short',year:'numeric'});
+const ago=ts=>{const d=Math.floor((Date.now()-ts)/864e5);return d<=0?'today':d===1?'yesterday':d<45?d+' days ago':Math.round(d/30)+' months ago'};
+const inr=v=>'₹'+Math.round(+v||0).toLocaleString('en-IN');
+const trim=(x,d=2)=>String(+x.toFixed(d));
+const compact=v=>v>=1e7?'₹'+trim(v/1e7)+' Cr':v>=1e5?'₹'+trim(v/1e5)+' L':v>=1e3?'₹'+trim(v/1e3,1)+'K':'₹'+v;
+const rng=seed=>()=>{seed|=0;seed=seed+0x6D2B79F5|0;let t=Math.imul(seed^seed>>>15,1|seed);t=t+Math.imul(t^t>>>7,61|t)^t;return((t^t>>>14)>>>0)/4294967296};
+const uid=()=>'u'+Date.now().toString(36)+Math.random().toString(36).slice(2,7);
+const km=(a,b)=>{const R=6371,dLa=(b.lat-a.lat)*Math.PI/180,dLo=(b.lng-a.lng)*Math.PI/180,x=Math.sin(dLa/2)**2+Math.cos(a.lat*Math.PI/180)*Math.cos(b.lat*Math.PI/180)*Math.sin(dLo/2)**2;return 2*R*Math.asin(Math.sqrt(x))};
+const inBlr=(lat,lng)=>lat>12.75&&lat<13.2&&lng>77.35&&lng<77.85;
+
+/* ---------- icons ---------- */
+const I={search:'<circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/>',pin:'<path d="M12 21s-7-6.2-7-11.5a7 7 0 0 1 14 0C19 14.8 12 21 12 21z"/><circle cx="12" cy="9.5" r="2.5"/>',heart:'<path d="M12 20s-7.5-4.6-9.2-9.3C1.7 7.6 3.8 4.5 7 4.5c2 0 3.6 1.1 5 3 1.4-1.9 3-3 5-3 3.2 0 5.3 3.1 4.2 6.2C19.5 15.4 12 20 12 20z"/>',share:'<path d="M4 12v7a1 1 0 0 0 1 1h14a1 1 0 0 0 1-1v-7"/><path d="M12 3v12"/><path d="m7 8 5-5 5 5"/>',x:'<path d="M18 6 6 18M6 6l12 12"/>',chevL:'<path d="m15 18-6-6 6-6"/>',chevR:'<path d="m9 18 6-6-6-6"/>',plus:'<path d="M12 5v14M5 12h14"/>',minus:'<path d="M5 12h14"/>',upload:'<path d="M12 16V4"/><path d="m7 9 5-5 5 5"/><path d="M4 16v3a1 1 0 0 0 1 1h14a1 1 0 0 0 1-1v-3"/>',check:'<path d="M20 6 9 17l-5-5"/>',flag:'<path d="M5 21V4"/><path d="M5 4h11l-2 4 2 4H5"/>',cal:'<rect x="3" y="5" width="18" height="16" rx="1"/><path d="M3 10h18M8 3v4M16 3v4"/>',msg:'<path d="M4 5h16v11H9l-5 4z"/>',eye:'<path d="M2 12s3.5-7 10-7 10 7 10 7-3.5 7-10 7S2 12 2 12z"/><circle cx="12" cy="12" r="3"/>',map:'<path d="M9 4 3 6v14l6-2 6 2 6-2V4l-6 2z"/><path d="M9 4v14M15 6v14"/>',list:'<path d="M8 6h13M8 12h13M8 18h13M3 6h.01M3 12h.01M3 18h.01"/>',filter:'<path d="M4 6h16M7 12h10M10 18h4"/>',user:'<circle cx="12" cy="8" r="4"/><path d="M4 21c1.5-4 4.5-6 8-6s6.5 2 8 6"/>',trash:'<path d="M4 7h16M9 7V4h6v3M6 7l1 13h10l1-13"/>',shield:'<path d="M12 3 4 6v6c0 5 3.5 8 8 9 4.5-1 8-4 8-9V6z"/><path d="m9 12 2 2 4-4"/>',lift:'<rect x="5" y="3" width="14" height="18" rx="1"/><path d="m9 9 3-3 3 3M9 15l3 3 3-3"/>',gym:'<path d="M6 7v10M18 7v10M3 10v4M21 10v4M6 12h12"/>',pool:'<path d="M2 19c2 0 2-1.5 4-1.5s2 1.5 4 1.5 2-1.5 4-1.5 2 1.5 4 1.5 2-1.5 4-1.5"/><path d="M8 15V6a2 2 0 0 1 4 0M16 15V6a2 2 0 0 0-2-2"/><path d="M8 10h8"/>',zap:'<path d="M13 2 4 14h7l-1 8 9-12h-7z"/>',drop:'<path d="M12 3s6 6.5 6 11a6 6 0 0 1-12 0c0-4.5 6-11 6-11z"/>',car:'<path d="M4 16v-4l2-5h12l2 5v4z"/><path d="M6 16v3M18 16v3M4 12h16"/>',tree:'<path d="M12 22v-6"/><path d="M12 2 6 10h3l-4 6h14l-4-6h3z"/>',paw:'<circle cx="7" cy="10" r="1.6"/><circle cx="17" cy="10" r="1.6"/><circle cx="10" cy="6" r="1.6"/><circle cx="14" cy="6" r="1.6"/><path d="M12 13c-3 0-5 3.2-5 5.2 0 1.5 1.5 2 2.5 1.5S11 19 12 19s1.5.3 2.5.7 2.5 0 2.5-1.5c0-2-2-5.2-5-5.2z"/>',cam:'<rect x="3" y="7" width="13" height="10" rx="1"/><path d="m16 11 5-3v8l-5-3"/>',flame:'<path d="M12 22c4 0 7-2.8 7-7 0-4-3-6-4-10-2 2-3 4-3 6-1-1-2-2-2-4-2 2-5 5-5 8 0 4.2 3 7 7 7z"/>',wifi:'<path d="M2 9a15 15 0 0 1 20 0M5 12.5a10 10 0 0 1 14 0M8.5 16a5 5 0 0 1 7 0M12 19.5h.01"/>',building:'<rect x="5" y="3" width="14" height="18"/><path d="M9 7h2M13 7h2M9 11h2M13 11h2M9 15h2M13 15h2"/>',play:'<circle cx="12" cy="5" r="2"/><path d="M4 21 12 9l8 12M8 15h8"/>',sun:'<circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/>',locate:'<circle cx="12" cy="12" r="3"/><path d="M12 2v4M12 18v4M2 12h4M18 12h4"/>',home:'<path d="M3 11 12 4l9 7"/><path d="M5 10v10h14V10"/>',clock:'<circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/>',badge:'<path d="m12 2 2.4 2 3.1-.3.9 3 2.6 1.8-1.2 2.9 1.2 2.9-2.6 1.8-.9 3-3.1-.3L12 22l-2.4-2-3.1.3-.9-3L3 15.5l1.2-2.9L3 9.7l2.6-1.8.9-3 3.1.3z"/><path d="m9 12 2 2 4-4"/>',logout:'<path d="M15 4h4v16h-4"/><path d="m10 8-4 4 4 4M6 12h10"/>',copy:'<rect x="8" y="8" width="12" height="12" rx="1"/><path d="M16 8V4H4v12h4"/>',grid:'<rect x="3" y="3" width="7" height="7"/><rect x="14" y="3" width="7" height="7"/><rect x="3" y="14" width="7" height="7"/><rect x="14" y="14" width="7" height="7"/>',bed:'<path d="M3 18V7M3 13h18v5M21 13a3 3 0 0 0-3-3h-7v3"/><circle cx="7" cy="10.5" r="1.5"/>',brief:'<rect x="3" y="7" width="18" height="13" rx="1"/><path d="M8 7V5a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2M3 13h18"/>',refresh:'<path d="M20 11A8 8 0 0 0 6 6L4 8M4 4v4h4M4 13a8 8 0 0 0 14 5l2-2M20 20v-4h-4"/>'};
+const ic=(n,c='')=>`<svg class="ic ${c}" viewBox="0 0 24 24" aria-hidden="true">${I[n]||''}</svg>`;
+
+/* ---------- reference data ---------- */
+const LOC=[{n:'Whitefield',lat:12.9698,lng:77.7500,pin:'560066'},{n:'Electronic City',lat:12.8452,lng:77.6602,pin:'560100'},{n:'Koramangala',lat:12.9352,lng:77.6245,pin:'560034'},{n:'HSR Layout',lat:12.9116,lng:77.6474,pin:'560102'},{n:'Indiranagar',lat:12.9784,lng:77.6408,pin:'560038'},{n:'RR Nagar',lat:12.9274,lng:77.5155,pin:'560098'},{n:'Kengeri',lat:12.9081,lng:77.4823,pin:'560060'},{n:'Jayanagar',lat:12.9250,lng:77.5938,pin:'560041'},{n:'Yelahanka',lat:13.1007,lng:77.5963,pin:'560064'},{n:'Hebbal',lat:13.0358,lng:77.5970,pin:'560024'}];
+const HUBS=[{id:'manyata',n:'Manyata Tech Park',s:'Manyata',lat:13.0475,lng:77.6210},{id:'itpl',n:'ITPL, Whitefield',s:'ITPL',lat:12.9866,lng:77.7360},{id:'ecity',n:'Electronic City Phase 1',s:'E-City',lat:12.8440,lng:77.6630},{id:'orr',n:'Outer Ring Road, Bellandur',s:'ORR Bellandur',lat:12.9270,lng:77.6820},{id:'mg',n:'MG Road',s:'MG Road',lat:12.9756,lng:77.6067},{id:'kora',n:'Koramangala',s:'Koramangala',lat:12.9352,lng:77.6245},{id:'airport',n:'Kempegowda Airport',s:'Airport',lat:13.1989,lng:77.7068}];
+const hubOf=id=>HUBS.find(h=>h.id===id)||null;
+const SPEED=22,ROADF=1.4;
+const cmin=(p,h)=>Math.max(5,Math.round(km(p,h)*ROADF/SPEED*60/5)*5);
+const PTYPE={apartment:'Apartment',independent_house:'Independent house',villa:'Villa',builder_floor:'Builder floor',studio:'Studio',penthouse:'Penthouse'};
+const FURN={unfurnished:'Unfurnished',semi_furnished:'Semi-furnished',fully_furnished:'Fully furnished'};
+const AMEN=[['lift','Lift','lift'],['security','24x7 security','shield'],['gym','Gym','gym'],['pool','Swimming pool','pool'],['clubhouse','Clubhouse','building'],['play_area',"Children's play area",'play'],['cctv','CCTV','cam'],['gas','Piped gas','flame'],['park','Park or garden','tree'],['wifi','Internet ready','wifi'],['intercom','Intercom','msg'],['visitor_parking','Visitor parking','car']];
+const AMAP=Object.fromEntries(AMEN.map(a=>[a[0],a]));
+const PARKING={none:'No parking',bike:'Bike parking',car:'Car parking',car_and_bike:'Car and bike parking'};
+const POWER={none:'No power backup',partial:'Partial power backup',full:'Full power backup'};
+const WATER={corporation:'Corporation water',borewell:'Borewell water',both:'Corporation and borewell'};
+const PETS={allowed:'Pets allowed',not_allowed:'No pets',on_request:'Pets on request'};
+const STATUS={active:'Live',pending:'In review',rejected:'Rejected',rented:'Rented',sold:'Sold',removed:'Removed'};
+const BUDGET={rent:[['0-15000','Under ₹15K'],['15000-25000','₹15K to ₹25K'],['25000-40000','₹25K to ₹40K'],['40000-60000','₹40K to ₹60K'],['60000-0','₹60K and above']],sale:[['0-5000000','Under ₹50 L'],['5000000-10000000','₹50 L to ₹1 Cr'],['10000000-20000000','₹1 Cr to ₹2 Cr'],['20000000-0','₹2 Cr and above']]};
+const bhkL=p=>+p.bhk===0?'Studio':p.bhk+' BHK';
+const short=p=>p.type==='rent'?compact(p.price):compact(p.price);
+
+/* ---------- illustrative photos (generated SVG, clearly labelled) ---------- */
+const PAL={walls:['#EDE6DA','#E6E1D6','#DCE3DA','#E9E2D3','#E3E6EA','#F0EBE3'],floors:['#B98A5E','#A57A52','#C9A27A','#8E6B4C','#D8CBB8'],fabric:['#2F4858','#7A8B6F','#C26D4E','#4A5568','#B08D57','#5B6C8F','#8C5E58'],sky:[['#9CC3E6','#E7F0F8'],['#A9CBE8','#F2F5F7'],['#B7D3EA','#F6EEE2']],facade:['#E8E4DC','#D9D4CA','#EFEDE8','#CBD2D9','#E3D5C3']};
+const PC=new Map();
+const R=(x,y,w,h,f,o='')=>`<rect x="${x.toFixed?x.toFixed(1):x}" y="${y.toFixed?y.toFixed(1):y}" width="${w.toFixed?w.toFixed(1):w}" height="${h.toFixed?h.toFixed(1):h}" fill="${f}" ${o}/>`;
+function photo(seed,kind){
+ const key=seed+':'+kind; if(PC.has(key)) return PC.get(key);
+ const r=rng(seed*31+kind.length*977), pk=a=>a[Math.floor(r()*a.length)];
+ let s='',defs='';
+ if(kind==='tower'||kind==='house'){
+  const [s1,s2]=pk(PAL.sky);
+  defs+=`<linearGradient id="sk" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="${s1}"/><stop offset="1" stop-color="${s2}"/></linearGradient>`;
+  s+=R(0,0,800,600,'url(#sk)');
+  for(let i=0;i<6;i++){const w=60+r()*90,h=110+r()*200,x=r()*780-20;s+=R(x,470-h,w,h,'#C5CFD9','opacity=".6"');}
+  s+=R(0,470,800,130,'#A7B39A')+R(0,548,800,52,'#8E959C');
+  const fac=pk(PAL.facade);
+  if(kind==='tower'){
+   const x0=190+r()*70,w=300+r()*90,top=55+r()*60,fl=Math.floor((470-top)/46),cols=4,cw=(w-28)/cols;
+   s+=R(x0,top,w,470-top,fac);
+   for(let f=0;f<fl;f++){const y=top+14+f*46;for(let c=0;c<cols;c++){s+=R(x0+14+c*cw+3,y,cw-6,24,r()<.14?'#F3E2BC':'#8DA5BC');}s+=R(x0-6,y+30,w+12,5,'#B8B1A5');}
+   s+=R(x0+w*.64,top,w*.36,470-top,'#000','opacity=".08"')+R(x0-10,top-10,w+20,12,'#BDB6AA');
+  }else{
+   const x0=150+r()*90,w=420+r()*60,fl=2+Math.floor(r()*2),fh=104,top=470-fl*fh;
+   for(let f=0;f<fl;f++){const y=top+f*fh,o=f%2?18:0,ww=w-o*2;s+=R(x0+o,y,ww,fh,fac)+R(x0+o,y,ww,7,'#000','opacity=".08"')+R(x0+o+30,y+24,124,60,'#8BA2B8','stroke="#5C5248" stroke-width="5"')+R(x0+o+ww-184,y+24,148,60,'#8DA3B8','stroke="#5C5248" stroke-width="5"');}
+   s+=R(x0-12,top-14,w+24,14,'#A79F93')+R(x0+w*.66,top,w*.34,fl*fh,'#000','opacity=".07"')+R(x0+w/2-34,400,68,70,'#6B4F3A');
+  }
+  s+=R(0,498,800,44,'#D6D0C4')+R(0,498,800,6,'#BDB6A9');
+  for(let i=0;i<4;i++){const tx=i%2?640+r()*130:30+r()*130,ty=420+r()*40,tr=38+r()*34;s+=R(tx-5,ty,10,542-ty,'#6B5540')+`<circle cx="${tx.toFixed(1)}" cy="${ty.toFixed(1)}" r="${tr.toFixed(1)}" fill="${pk(['#5E7F4F','#6E8D58','#4F6E46'])}"/><circle cx="${(tx-tr*.3).toFixed(1)}" cy="${(ty-tr*.35).toFixed(1)}" r="${(tr*.5).toFixed(1)}" fill="#fff" opacity=".09"/>`;}
+ }else{
+  const wall=pk(PAL.walls),floor=pk(PAL.floors),fab=pk(PAL.fabric);
+  defs+=`<linearGradient id="wl" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="${wall}"/><stop offset="1" stop-color="${wall}" stop-opacity=".78"/></linearGradient><linearGradient id="fl" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="${floor}" stop-opacity=".8"/><stop offset="1" stop-color="${floor}"/></linearGradient><linearGradient id="wn" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#CFE3F3"/><stop offset="1" stop-color="#F5F8FB"/></linearGradient>`;
+  s+=R(0,0,800,600,'#C9C3BA')+R(0,0,800,440,'url(#wl)')+R(0,440,800,160,'url(#fl)')+R(0,432,800,9,'#fff','opacity=".55"');
+  const kit=kind==='kitchen',wx=kit?300:(r()<.5?50:540),ww=kit?200:210,wh=kit?140:250;
+  s+=R(wx,80,ww,wh,'url(#wn)','stroke="#F6F3EE" stroke-width="10"')+R(wx+ww/2-3,80,6,wh,'#F6F3EE');
+  s+=`<polygon points="${wx},446 ${wx+ww},446 ${wx+ww+110},600 ${wx-50},600" fill="#fff" opacity=".13"/>`;
+  if(!kit) s+=R(wx-26,70,26,wh+30,fab,'opacity=".55"')+R(wx+ww,70,26,wh+30,fab,'opacity=".55"');
+  if(kind==='living'){
+   const ax=wx<300?560:110;
+   s+=R(ax-70,150,140,100,'#fff','stroke="#3F3A35" stroke-width="6"')+R(ax-58,162,116,76,pk(['#C9B79C','#9FB3A6','#B7A0A0','#9DADC2']));
+   s+=`<ellipse cx="400" cy="532" rx="270" ry="46" fill="${pk(['#E9E2D6','#D9D2C4','#C8CFD6'])}"/>`;
+   s+=R(210,300,380,92,fab,'rx="14"')+R(196,372,408,74,fab,'rx="10"')+R(196,372,408,74,'#000','rx="10" opacity=".12"')+R(184,330,44,116,fab,'rx="12"')+R(572,330,44,116,fab,'rx="12"');
+   s+=R(240,318,92,58,'#fff','rx="10" opacity=".28"')+R(468,318,92,58,'#fff','rx="10" opacity=".28"');
+   s+=R(318,476,164,14,'#6B4F3A','rx="4"')+R(330,490,8,40,'#5A4130')+R(462,490,8,40,'#5A4130');
+   s+=R(676,250,4,200,'#3F3A35')+`<polygon points="652,250 704,250 694,214 662,214" fill="#F1E6CF"/>`+R(80,400,60,50,'#B9A38A','rx="6"')+`<ellipse cx="96" cy="372" rx="22" ry="46" fill="#5E7F4F"/><ellipse cx="124" cy="366" rx="20" ry="50" fill="#6E8D58"/>`;
+  }else if(kind==='bedroom'){
+   s+=R(240,240,320,150,fab,'rx="8"')+R(240,240,320,150,'#000','rx="8" opacity=".18"')+R(216,356,368,62,'#F4F1EC','rx="8"')+R(208,384,384,82,fab,'rx="8"')+R(208,384,384,20,'#fff','opacity=".2"');
+   s+=R(258,322,120,44,'#fff','rx="14"')+R(422,322,120,44,'#fff','rx="14"');
+   s+=R(124,372,72,70,'#8B6B4E','rx="4"')+R(604,372,72,70,'#8B6B4E','rx="4"')+`<polygon points="140,372 180,372 172,336 148,336" fill="#F1E6CF"/><polygon points="620,372 660,372 652,336 628,336" fill="#F1E6CF"/>`;
+   s+=R(330,150,140,70,'#fff','stroke="#3F3A35" stroke-width="5"');
+  }else{
+   const cab=pk(['#F2EFEA','#DCE2DE','#2F3E46','#C9B79C','#E5E7EB']);
+   defs+=`<pattern id="tl" width="40" height="20" patternUnits="userSpaceOnUse"><rect width="40" height="20" fill="#F2F2EF"/><path d="M0 0H40M0 0V20M20 0V0" stroke="#D6D6D1" stroke-width="2"/></pattern>`;
+   s+=R(40,70,240,150,cab,'stroke="#00000022" stroke-width="2"')+R(520,70,240,150,cab,'stroke="#00000022" stroke-width="2"')+R(160,70,2,150,'#00000030')+R(640,70,2,150,'#00000030');
+   s+=R(40,232,720,112,'url(#tl)')+R(30,344,740,18,pk(['#3E3A36','#D9D6D0','#57534E']))+R(40,362,720,148,cab,'stroke="#00000022" stroke-width="2"');
+   for(let i=0;i<6;i++) s+=R(40+i*120,362,2,148,'#00000030')+R(40+i*120+52,420,18,4,'#9CA3AF','rx="2"');
+   s+=R(350,338,100,8,'#9AA3AB','rx="3"')+R(396,300,6,40,'#9AA3AB')+R(396,300,30,6,'#9AA3AB');
+   s+=`<ellipse cx="560" cy="330" rx="34" ry="12" fill="#6E8D58"/>`+R(150,300,46,44,'#C26D4E','rx="4"');
+  }
+ }
+ const uri='data:image/svg+xml;charset=utf-8,'+encodeURIComponent(`<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 600" preserveAspectRatio="xMidYMid slice"><defs>${defs}</defs>${s}</svg>`);
+ PC.set(key,uri); return uri;
+}
+const MISSING='data:image/svg+xml;charset=utf-8,'+encodeURIComponent('<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 600"><rect width="800" height="600" fill="#E2E8F0"/><text x="400" y="306" font-family="sans-serif" font-size="26" fill="#64748B" text-anchor="middle">Photo not available on this device</text></svg>');
+const PH=new Map();
+const photoSrc=id=>{if(String(id).startsWith('sample:')){const [,s,k]=id.split(':');return photo(+s,k)}return PH.get(id)||MISSING};
+const imgs=p=>(p.photos&&p.photos.length?p.photos:['sample:1:living']).map(photoSrc);
+const cover=p=>imgs(p)[0];
+
+/* ---------- photo storage (IndexedDB, this browser only) ---------- */
+const idb={d:null,
+ open(){return new Promise(res=>{try{const q=indexedDB.open('embass',1);q.onupgradeneeded=()=>q.result.createObjectStore('photos');q.onsuccess=()=>{this.d=q.result;res(true)};q.onerror=()=>res(false)}catch(e){res(false)}})},
+ tx(mode){return this.d.transaction('photos',mode).objectStore('photos')},
+ put(k,v){return new Promise(res=>{if(!this.d)return res(false);try{const q=this.tx('readwrite').put(v,k);q.onsuccess=()=>res(true);q.onerror=()=>res(false)}catch(e){res(false)}})},
+ loadAll(){return new Promise(res=>{if(!this.d)return res();try{const st=this.tx('readonly'),q=st.openCursor();q.onsuccess=()=>{const c=q.result;if(c){PH.set(c.key,c.value);c.continue()}else res()};q.onerror=()=>res()}catch(e){res()}})},
+ clear(){return new Promise(res=>{if(!this.d)return res();try{const q=this.tx('readwrite').clear();q.onsuccess=()=>res();q.onerror=()=>res()}catch(e){res()}})}};
+
+/* ---------- demo seed ---------- */
+const DEMO=[[0,'rent','apartment',2,1180,'semi_furnished',32000,'2 BHK apartment with balcony near ITPL','arjun'],[0,'rent','apartment',3,1620,'fully_furnished',48000,'Furnished 3 BHK in a gated community','meera'],[0,'sale','apartment',3,1710,'semi_furnished',13500000,'3 BHK apartment close to Whitefield metro','arjun'],
+[1,'rent','apartment',1,620,'semi_furnished',14000,'Compact 1 BHK close to Phase 1 offices','meera'],[1,'rent','apartment',2,1050,'unfurnished',19500,'2 BHK in Phase 1 with covered parking','arjun'],[1,'sale','apartment',2,1120,'semi_furnished',6200000,'2 BHK resale flat in Electronic City Phase 2','meera'],
+[2,'rent','apartment',2,1200,'fully_furnished',52000,'Fully furnished 2 BHK in 5th Block','arjun'],[2,'rent','independent_house',3,1900,'semi_furnished',78000,'Independent 3 BHK house with terrace','meera'],[2,'sale','apartment',3,1850,'semi_furnished',26000000,'3 BHK apartment near Sony World junction','arjun'],
+[3,'rent','apartment',2,1150,'semi_furnished',36000,'2 BHK near HSR BDA Complex','meera'],[3,'rent','studio',0,450,'fully_furnished',18000,'Furnished studio for working professionals','arjun'],[3,'sale','villa',4,3200,'semi_furnished',38000000,'4 BHK villa with private garden','meera'],
+[4,'rent','builder_floor',3,1750,'semi_furnished',75000,'3 BHK builder floor off 100 Feet Road','arjun'],[4,'rent','apartment',1,700,'fully_furnished',32000,'Furnished 1 BHK near Indiranagar metro','meera'],[4,'sale','builder_floor',3,2100,'semi_furnished',32000000,'3 BHK builder floor with lift, HAL 2nd Stage','arjun'],
+[5,'rent','apartment',2,1100,'semi_furnished',18000,'2 BHK near the RR Nagar arch','meera'],[5,'rent','independent_house',2,1200,'unfurnished',16000,'2 BHK ground-floor house with car parking','arjun'],[5,'sale','apartment',2,1150,'semi_furnished',7200000,'2 BHK apartment in BEML Layout','meera'],
+[6,'rent','apartment',1,600,'unfurnished',10500,'1 BHK close to Kengeri metro station','arjun'],[6,'rent','apartment',2,980,'semi_furnished',15000,'2 BHK in Kengeri Satellite Town','meera'],[6,'sale','apartment',2,1060,'unfurnished',5500000,'Ready-to-move 2 BHK near Kengeri bus terminal','arjun'],
+[7,'rent','apartment',3,1500,'semi_furnished',50000,'3 BHK near Jayanagar 4th Block','meera'],[7,'rent','independent_house',2,1100,'unfurnished',30000,'First-floor 2 BHK portion in a quiet lane','arjun'],[7,'sale','independent_house',4,2800,'semi_furnished',45000000,'4 BHK independent house on a 30x40 site','meera'],
+[8,'rent','apartment',2,1150,'semi_furnished',20000,'2 BHK near Yelahanka New Town','arjun'],[8,'sale','apartment',3,1520,'semi_furnished',9500000,'3 BHK with clubhouse access','meera'],[8,'rent','villa',3,2200,'semi_furnished',45000,'3 BHK villa in a gated layout','arjun'],
+[9,'rent','apartment',3,1680,'fully_furnished',58000,'Lake-facing 3 BHK near Hebbal flyover','meera'],[9,'sale','apartment',3,1750,'semi_furnished',19000000,'3 BHK in a high-rise near Manyata Tech Park','arjun'],[9,'rent','penthouse',4,3400,'fully_furnished',150000,'4 BHK penthouse with a private terrace','meera']];
+function describe(p){
+ const f={unfurnished:'It comes unfurnished, so you can set it up your way.',semi_furnished:'Semi-furnished with wardrobes, kitchen cabinets, fans and lights.',fully_furnished:'Fully furnished with beds, sofa, dining table, fridge and washing machine.'}[p.furnish];
+ const fl=p.floor!=null&&p.floors?`On floor ${p.floor} of ${p.floors}.`:'';
+ return `${bhkL(p)} ${PTYPE[p.ptype].toLowerCase()} in ${p.locality} with about ${p.area.toLocaleString('en-IN')} sq ft of ${p.areaType.replace('_','-')} area. ${f} ${fl}\n\nShops, schools and public transport are a short drive away. Contact the owner through Property Beka Guru to ask about the exact address, visiting times and terms.`;
+}
+function seed(){
+ const now=Date.now();
+ const users={riya:{name:'Riya Sharma',blurb:'Looking to rent a 2 BHK',role:'user',phone:'',verify:'none',since:'2025-03-14',suspended:false},arjun:{name:'Arjun Rao',blurb:'Owner with several listed homes',role:'user',phone:'',verify:'verified',since:'2024-11-02',suspended:false},meera:{name:'Meera Iyer',blurb:'Owner, verification pending',role:'user',phone:'',verify:'pending',verifyNote:'Owner since 2019; happy to share a utility bill if needed.',verifyTs:now-2*864e5,since:'2025-01-20',suspended:false},admin:{name:'Site Admin',blurb:'Moderates listings and reports',role:'admin',phone:'',verify:'none',since:'2024-08-01',suspended:false}};
+ const listings=DEMO.map((d,i)=>{
+  const [li,type,ptype,bhk,area,furnish,price,title,owner]=d, L=LOC[li], r=rng(i*97+13);
+  const lat=+(L.lat+(r()-.5)*.026).toFixed(3), lng=+(L.lng+(r()-.5)*.026).toFixed(3);
+  const apt=['apartment','studio','penthouse'].includes(ptype);
+  const floors=apt?6+Math.floor(r()*14):ptype==='builder_floor'?4:2, floor=apt?1+Math.floor(r()*(floors-1)):ptype==='builder_floor'?2:0;
+  const pool=['gym','pool','clubhouse','play_area','gas','park','intercom','visitor_parking','wifi'];
+  const amen=(apt?['lift','security','cctv']:ptype==='builder_floor'?['lift']:['park']).concat(pool.filter(()=>r()<(apt?.38:.18)));
+  const p={id:'d'+pad(i+1),owner,demo:true,status:'active',type,ptype,title,bhk,baths:bhk>=2?bhk:1,area,areaType:apt?'carpet':'built_up',floor,floors,furnish,price,
+   deposit:type==='rent'?price*(r()<.3?10:6):0,maint:type==='rent'?[0,1500,2500,3500][Math.floor(r()*4)]:Math.round(area*3/100)*100,nego:r()<.4,avail:addDays(Math.floor(r()*45)-15),
+   parking:bhk>=2?'car':'bike',power:apt?(r()<.5?'full':'partial'):'none',water:r()<.5?'both':'corporation',balconies:Math.min(bhk,3),pets:pk3(r),amen:[...new Set(amen)],
+   locality:L.n,city:'Bengaluru',pin:L.pin,lat,lng,exact:false,building:'',priv:{address:'Fictional demo address',unit:'',lat,lng},
+   photos:[`sample:${i+3}:${apt?'tower':'house'}`,`sample:${i+3}:living`,`sample:${i+3}:bedroom`,`sample:${i+3}:kitchen`],created:now-(i*31+5)*36e5,confirmed:now-(i%9)*864e5,reason:''};
+  p.desc=describe(p); return p;
+ });
+ listings[1].lat=listings[0].lat;listings[1].lng=listings[0].lng;listings[1].priv.lat=listings[0].lat;listings[1].priv.lng=listings[0].lng;
+ listings[29].lat=listings[27].lat;listings[29].lng=listings[27].lng;
+ listings[10].status='pending';listings[22].status='rented';
+ return {v:2,users,listings,favs:{},enquiries:[],visits:[],reports:[],views:[],log:[]};
+}
+function pk3(r){const x=r();return x<.35?'allowed':x<.6?'not_allowed':'on_request'}
+
+/* ---------- state ---------- */
+let db=null,me=null,F=null,sel=null,cur=[],maps=[],smap=null,draft=null,step=0,editId=null,dashTab='overview',adminTab='queue',homeListing='rent',menuOpen=false;
+const f0=()=>({listing:'rent',q:'',center:null,bbox:null,min:0,max:0,bhk:[],ptype:[],furn:[],amin:0,amax:0,amen:[],avail:'',sort:'relevance',work:'',maxc:0});
+const save=()=>{if(!LS.set('db',db)) toast('Could not save on this device. Changes last until you close this page.')};
+const byId=id=>db.listings.find(p=>p.id===id);
+const isAdmin=()=>!!me&&db.users[me]&&db.users[me].role==='admin';
+const first=k=>(db.users[k]?.name||'Owner').split(' ')[0];
+const favs=()=>me?(db.favs[me]||(db.favs[me]=[])):[];
+const isFav=id=>favs().includes(id);
+
+/* ---------- toast & modal ---------- */
+let tT=0;
+function toast(m){const t=$('#toast');t.innerHTML=`<div class="toast">${esc(m)}</div>`;clearTimeout(tT);tT=setTimeout(()=>t.innerHTML='',4200)}
+let lastFocus=null;
+function openModal(html){lastFocus=document.activeElement;$('#modal').innerHTML=`<div class="ov" data-ov><div class="dlg" role="dialog" aria-modal="true" aria-labelledby="dlg-t"><button class="x" data-act="close" aria-label="Close">${ic('x')}</button>${html}</div></div>`;const f=$('#modal .dlg input:not([type=hidden]):not(.hpi),#modal .dlg textarea,#modal .dlg select,#modal .dlg .persona,#modal .dlg .btn');if(f)f.focus()}
+function closeModal(){if(!$('#modal').innerHTML)return;$('#modal').innerHTML='';if(lastFocus&&document.contains(lastFocus))lastFocus.focus()}
+function confirmBox(title,body,label,fn,danger){openModal(`<h2 id="dlg-t">${esc(title)}</h2><p class="mut" style="margin:0">${esc(body)}</p><div class="fa"><button class="btn" data-act="close">Cancel</button><button class="btn ${danger?'danger':'pri'}" data-act="confirm-ok">${esc(label)}</button></div>`);pendingConfirm=fn}
+let pendingConfirm=null;
+const ferr=(form,m)=>{let e=form.querySelector('.ferr');if(!e){e=document.createElement('p');e.className='ferr';e.setAttribute('role','alert');form.querySelector('.fa').before(e)}e.textContent=m};
+
+/* ---------- accounts (simulated) ---------- */
+function openSignIn(msg){openModal(`<h2 id="dlg-t">Sign in</h2>${msg?`<p style="margin:0">${esc(msg)}</p>`:''}<p class="mut small" style="margin:0">This prototype has sample accounts instead of real sign-in. One account can both browse and post. The full build uses Supabase email and Google sign-in.</p><div class="personas">${Object.entries(db.users).map(([k,u])=>`<button class="persona" data-act="signin" data-u="${k}"><span class="av">${esc(u.name[0])}</span><span><b>${esc(u.name)}${u.suspended?' (suspended)':''}</b><small>${esc(u.blurb)}</small></span></button>`).join('')}</div>`)}
+function requireMe(msg){if(!me){openSignIn(msg);return false}if(db.users[me].suspended){toast('This account is suspended, so it cannot do that.');return false}return true}
+function renderHeader(h){
+ const u=me&&db.users[me];
+ $('#acct').innerHTML=u?`<a class="btn sm ghost hide-m" href="#post">Post property</a><button class="btn sm ghost" data-act="menu" aria-haspopup="true" aria-expanded="${menuOpen}"><span class="av">${esc(u.name[0])}</span><span class="hide-m">${esc(first(me))}</span></button><div class="menu ${menuOpen?'open':''}" role="menu"><div class="who">Signed in as <b>${esc(u.name)}</b></div><a href="#dashboard" data-act="menu-x">${ic('grid')} Dashboard</a><button data-act="tab-saved">${ic('heart')} Saved homes</button><a href="#post" data-act="menu-x">${ic('plus')} Post property</a>${u.role==='admin'?`<a href="#admin" data-act="menu-x">${ic('shield')} Admin</a>`:''}<hr><button data-act="switch">${ic('user')} Switch sample account</button><button data-act="signout">${ic('logout')} Sign out</button></div>`:`<button class="btn sm" data-act="signin-open">Sign in</button>`;
+ const v=h.split('-')[0];
+ $('#nv-rent').classList.toggle('cur',v==='search'&&F.listing==='rent');$('#nv-sale').classList.toggle('cur',v==='search'&&F.listing==='sale');$('#nv-post').classList.toggle('cur',v==='post');
+ [['bn-search','search'],['bn-post','post'],['bn-dash','dashboard']].forEach(([id,k])=>$('#'+id).classList.toggle('cur',v===k));
+}
+
+/* ---------- search ---------- */
+function boundsOf(f){if(f.bbox)return f.bbox;if(f.center)return{north:f.center.lat+.04,south:f.center.lat-.04,east:f.center.lng+.045,west:f.center.lng-.045};return null}
+function search(){
+ const b=boundsOf(F),q=F.q.trim().toLowerCase(),t=today(),t30=addDays(30);
+ let r=db.listings.filter(p=>p.status==='active'&&p.type===F.listing&&!db.users[p.owner]?.suspended);
+ if(b) r=r.filter(p=>p.lat<=b.north&&p.lat>=b.south&&p.lng<=b.east&&p.lng>=b.west); else if(q) r=r.filter(p=>p.locality.toLowerCase().includes(q));
+ if(F.min) r=r.filter(p=>p.price>=F.min); if(F.max) r=r.filter(p=>p.price<=F.max);
+ if(F.bhk.length) r=r.filter(p=>F.bhk.some(b=>b===4?p.bhk>=4:b===1?p.bhk<=1:p.bhk===b));
+ if(F.ptype.length) r=r.filter(p=>F.ptype.includes(p.ptype));
+ if(F.furn.length) r=r.filter(p=>F.furn.includes(p.furnish));
+ if(F.amin) r=r.filter(p=>p.area>=F.amin); if(F.amax) r=r.filter(p=>p.area<=F.amax);
+ if(F.amen.length) r=r.filter(p=>F.amen.every(a=>p.amen.includes(a)));
+ if(F.avail==='now') r=r.filter(p=>p.avail<=t); else if(F.avail==='30') r=r.filter(p=>p.avail<=t30);
+ const hb=hubOf(F.work);if(hb&&F.maxc)r=r.filter(p=>cmin(p,hb)<=F.maxc);
+ const c=F.center;
+ const s={commute:hb?(a,b)=>cmin(a,hb)-cmin(b,hb):null,newest:(a,b)=>b.created-a.created,price_asc:(a,b)=>a.price-b.price,price_desc:(a,b)=>b.price-a.price,relevance:c?(a,b)=>km(a,c)-km(b,c):(a,b)=>b.confirmed-a.confirmed}[F.sort]||(c?(a,b)=>km(a,c)-km(b,c):(a,b)=>b.confirmed-a.confirmed);
+ return r.sort(s);
+}
+const nFilters=()=>(F.ptype.length?1:0)+(F.furn.length?1:0)+(F.amin||F.amax?1:0)+(F.amen.length?1:0)+(F.avail?1:0);
+function card(p,o={}){
+ const fv=isFav(p.id),sub=p.type==='rent'?(p.deposit?'Deposit '+compact(p.deposit):'No deposit'):(p.area?inr(Math.round(p.price/p.area))+'/sq ft':'');
+ const hb=hubOf(F.work);
+ return `<article class="card${o.sel?' sel':''}" data-card="${p.id}" style="--i:${o.i||0}"><div class="ph"><img src="${cover(p)}" alt="" loading="lazy">${p.demo?'<span class="tag">Demo listing</span>':''}<button class="fav${fv?' on':''}" data-act="fav" data-id="${p.id}" aria-pressed="${fv}" aria-label="Save ${esc(p.title)}">${ic('heart')}</button></div>
+ <div class="cb"><div class="pr">${p.type==='rent'?inr(p.price)+'<span>/month · '+sub+'</span>':compact(p.price)+'<span>'+sub+'</span>'}</div><h3><a href="#p-${p.id}">${esc(p.title)}</a></h3><p class="loc">${esc(p.locality)}, ${esc(p.city)}</p><p class="facts"><span>${bhkL(p)}</span><span>${p.area.toLocaleString('en-IN')} sq ft</span><span>${FURN[p.furnish]}</span></p>${hb?`<p class="cm">${ic('clock')} About ${cmin(p,hb)} min to ${esc(hb.s)}</p>`:''}${o.sel?`<button class="onmap" data-act="showmap" data-id="${p.id}">${ic('pin')} Show on map</button>`:''}</div></article>`;
+}
+function locInput(id,val,ph){return `<div class="loc-in" data-loc="${id}">${ic('pin')}<input id="${id}" type="search" placeholder="${ph||'Search a Bengaluru locality'}" value="${esc(val)}" autocomplete="off" role="combobox" aria-expanded="false" aria-controls="${id}-l" aria-autocomplete="list" aria-label="Locality"><ul class="sug" id="${id}-l" role="listbox" hidden></ul></div>`}
+function viewSearch(app){
+ app.innerHTML=`<div class="srch" id="srch"><div class="tb"><div class="tb-row"><div class="seg" role="group" aria-label="Rent or buy" id="segL"></div>${locInput('sq',F.q)}<div class="tbx" id="tbx"></div></div><div class="chips" id="chips"></div></div>
+ <div class="split"><section class="res" id="res" aria-label="Results" aria-live="polite"></section><div class="mapwrap"><div id="smap" class="mapbox"></div><button class="btn pri sm area-btn" data-act="area" hidden>${ic('search')} Search this area</button><div class="prev" id="prev" hidden></div></div></div>
+ <button class="btn mtoggle" data-act="mtoggle" id="mtg">${ic('map')} Map</button></div>`;
+ smap=new MapView($('#smap'),{mode:'browse',work:()=>hubOf(F.work),label:'Map of homes. Drag to move, plus and minus keys to zoom.',onSelect:ids=>selectIds(ids),onMove:()=>{const b=$('.area-btn');if(b)b.hidden=false}});
+ maps.push(smap);
+ refreshSearch(true);
+}
+function refreshSearch(fit){
+ LS.set('filters',{...F,bbox:null});
+ $('#segL').innerHTML=['rent','sale'].map(t=>`<button data-act="listing" data-v="${t}" aria-pressed="${F.listing===t}">${t==='rent'?'Rent':'Buy'}</button>`).join('');
+ const cb=F.min||F.max?`${F.min}-${F.max}`:'',opts=BUDGET[F.listing],n=nFilters();
+ $('#tbx').innerHTML=`<select data-f2="budget" aria-label="Budget"><option value="">Any budget</option>${opts.map(([v,l])=>`<option value="${v}"${v===cb?' selected':''}>${l}</option>`).join('')}${cb&&!opts.some(o=>o[0]===cb)?`<option value="${cb}" selected>${F.min?compact(F.min):'Up'} to ${F.max?compact(F.max):'any'}</option>`:''}</select>
+ <div class="seg" role="group" aria-label="Bedrooms">${[1,2,3,4].map(b=>`<button data-act="bhk" data-v="${b}" aria-pressed="${F.bhk.includes(b)}">${b===4?'4+':b===1?'1 / Studio':b} BHK</button>`).join('')}</div>
+ <button class="btn sm ghost" data-act="filters">${ic('filter')} Filters${n?` <span class="cnt">${n}</span>`:''}</button>
+ <button class="btn sm ghost" data-act="commute">${ic('brief')} ${hubOf(F.work)?esc(hubOf(F.work).s)+(F.maxc?' · '+F.maxc+' min':''):'Commute'}</button>
+ <select data-f2="sort" aria-label="Sort by">${[['relevance','Relevance'],...(F.work?[['commute','Shortest commute']]:[]),['newest','Newest'],['price_asc','Price: low to high'],['price_desc','Price: high to low']].map(([v,l])=>`<option value="${v}"${F.sort===v?' selected':''}>${l}</option>`).join('')}</select>`;
+ const list=search();cur=list;
+ const ch=[];
+ if(F.bbox) ch.push(['bbox','Map area']); else if(F.q) ch.push(['q',F.center?'Near '+F.q:F.q]);
+ if(F.ptype.length) ch.push(['ptype',F.ptype.map(t=>PTYPE[t]).join(', ')]);
+ if(F.furn.length) ch.push(['furn',F.furn.map(t=>FURN[t]).join(', ')]);
+ if(F.amin||F.amax) ch.push(['area',`${F.amin||0} to ${F.amax||'any'} sq ft`]);
+ if(F.amen.length) ch.push(['amen',F.amen.map(a=>AMAP[a][1]).join(', ')]);
+ if(hubOf(F.work)) ch.push(['work',(F.maxc?'Within '+F.maxc+' min of ':'Commute to ')+hubOf(F.work).s]);
+ if(F.avail) ch.push(['avail',F.avail==='now'?'Available now':'Available within 30 days']);
+ $('#chips').innerHTML=`<span class="rc">${list.length} ${list.length===1?'home':'homes'} for ${F.listing==='rent'?'rent':'sale'}</span>${ch.map(([k,l])=>`<span class="chip">${esc(l)}<button data-act="unchip" data-k="${k}" aria-label="Remove filter ${esc(l)}">${ic('x')}</button></span>`).join('')}${ch.length?'<button class="lnk" data-act="clearall">Clear all</button>':''}`;
+ $('#res').innerHTML=list.length?`<div class="grid">${list.map((p,i)=>card(p,{sel:true,i:Math.min(i,10)})).join('')}</div><p class="mut small" style="margin-top:20px">Demo listings are fictional and use illustrated photos and approximate locations.</p>`:`<div class="empty"><h3>No homes match these filters</h3><p>Try a wider budget, fewer filters, or move the map and search that area.</p><button class="btn" data-act="clearall">Clear filters</button></div>`;
+ smap.setData(list);
+ if(sel&&!sel.ids.some(id=>list.some(p=>p.id===id))) sel=null;
+ if(sel) sel.ids=sel.ids.filter(id=>list.some(p=>p.id===id));
+ renderPreview();
+ if(fit){if(F.center&&!F.bbox) smap.focus(F.center.lat,F.center.lng,7); else if(!F.bbox) smap.fit(list)}
+ const ab=$('.area-btn');if(ab)ab.hidden=true;
+}
+function groupOf(p){return cur.filter(q=>q.lat.toFixed(4)===p.lat.toFixed(4)&&q.lng.toFixed(4)===p.lng.toFixed(4)).map(q=>q.id)}
+function selectIds(ids){
+ if(!ids||!ids.length){sel=null}else{sel={ids,id:ids.length===1?ids[0]:null}}
+ smap.setSel(sel?sel.ids[0]:null);markCards();renderPreview();
+ if(sel&&innerWidth>=900){const c=$(`.res [data-card="${sel.ids[0]}"]`);if(c)c.scrollIntoView({block:'nearest',behavior:'smooth'})}
+}
+function selectProperty(id){const p=byId(id);if(!p)return;sel={ids:groupOf(p),id};smap.setSel(id);smap.focus(p.lat,p.lng,Math.max(smap.v.z,16));markCards();renderPreview()}
+function markCards(){$$('.res .card').forEach(c=>c.classList.toggle('on',!!sel&&sel.ids.includes(c.dataset.card)))}
+function renderPreview(){
+ const pv=$('#prev');if(!pv)return;if(!sel||!sel.ids.length){pv.hidden=true;pv.innerHTML='';return}
+ const items=sel.ids.map(byId).filter(Boolean);
+ if(sel.id){const p=byId(sel.id);pv.innerHTML=`<button class="x" data-act="closeprev" aria-label="Close preview">${ic('x')}</button>${items.length>1?`<button class="back" data-act="prevlist">${ic('chevL')} All ${items.length} homes at this location</button>`:''}<a class="pv" href="#p-${p.id}"><img src="${cover(p)}" alt=""><div><div class="pr">${p.type==='rent'?inr(p.price)+'<span>/month</span>':compact(p.price)}</div><b>${esc(p.title)}</b><span>${bhkL(p)} · ${FURN[p.furnish]}${p.demo?' · Demo listing':''}</span></div></a><a class="btn pri full" href="#p-${p.id}">View details</a>`}
+ else pv.innerHTML=`<button class="x" data-act="closeprev" aria-label="Close preview">${ic('x')}</button><b>${items.length} homes at this location</b>${items.map(p=>`<button class="prow" data-act="prevpick" data-id="${p.id}"><img src="${cover(p)}" alt=""><span><b>${p.type==='rent'?inr(p.price)+'/month':compact(p.price)}</b><span>${bhkL(p)} · ${FURN[p.furnish]} · ${p.area.toLocaleString('en-IN')} sq ft</span></span></button>`).join('')}`;
+ pv.hidden=false;
+}
+function filtersModal(){
+ const ck=(name,val,on,label)=>`<label><input type="checkbox" name="${name}" value="${val}"${on?' checked':''}> ${label}</label>`;
+ openModal(`<h2 id="dlg-t">Filters</h2><form data-form="filters"><div class="fgrp"><b>Budget (₹)</b><div class="fr"><input type="number" name="min" min="0" step="1000" placeholder="Minimum" value="${F.min||''}" aria-label="Minimum budget"><input type="number" name="max" min="0" step="1000" placeholder="Maximum" value="${F.max||''}" aria-label="Maximum budget"></div></div>
+ <div class="fgrp"><b>Bedrooms</b><div class="checks">${[1,2,3,4].map(b=>ck('bhk',b,F.bhk.includes(b),b===4?'4+ BHK':b===1?'1 BHK or studio':b+' BHK')).join('')}</div></div>
+ <div class="fgrp"><b>Property type</b><div class="checks">${Object.entries(PTYPE).map(([k,l])=>ck('ptype',k,F.ptype.includes(k),l)).join('')}</div></div>
+ <div class="fgrp"><b>Furnishing</b><div class="checks">${Object.entries(FURN).map(([k,l])=>ck('furn',k,F.furn.includes(k),l)).join('')}</div></div>
+ <div class="fgrp"><b>Area (sq ft)</b><div class="fr"><input type="number" name="amin" min="0" placeholder="Minimum" value="${F.amin||''}" aria-label="Minimum area"><input type="number" name="amax" min="0" placeholder="Maximum" value="${F.amax||''}" aria-label="Maximum area"></div></div>
+ <div class="fgrp"><b>Amenities</b><div class="checks">${AMEN.map(([k,l])=>ck('amen',k,F.amen.includes(k),l)).join('')}</div></div>
+ <div class="fgrp"><b>Availability</b><div class="radios">${[['','Any time'],['now','Available now'],['30','Within 30 days']].map(([v,l])=>`<label><input type="radio" name="avail" value="${v}"${F.avail===v?' checked':''}> ${l}</label>`).join('')}</div></div>
+ <div class="fa"><button type="button" class="btn ghost" data-act="filters-reset">Reset</button><button class="btn pri">Show homes</button></div></form>`);
+}
+
+function commuteModal(){openModal(`<h2 id="dlg-t">Your commute</h2><p class="mut small" style="margin:0">Pick where you work. Every home then shows an estimated peak-hour drive time, and the map draws 15, 30 and 45 minute rings around your office.</p><form data-form="commute"><div class="fld"><label for="cw">Workplace</label><select id="cw" name="work"><option value="">No workplace</option>${HUBS.map(h=>`<option value="${h.id}"${F.work===h.id?' selected':''}>${esc(h.n)}</option>`).join('')}</select></div><div class="fld"><label for="cx">Longest commute you'd accept</label><select id="cx" name="maxc">${[[0,'Any'],[20,'20 minutes'],[30,'30 minutes'],[45,'45 minutes'],[60,'1 hour']].map(([v,l])=>`<option value="${v}"${+F.maxc===v?' selected':''}>${l}</option>`).join('')}</select></div><p class="hl small mut" style="margin:0">Estimates assume about ${SPEED} km/h door to door at peak hours. Real times vary with route and traffic.</p><div class="fa"><button type="button" class="btn ghost" data-act="commute-clear">Remove workplace</button><button class="btn pri">Apply</button></div></form>`)}
+/* ---------- map (stylised prototype, not Google Maps) ---------- */
+const wx=lng=>(lng-77.40)*974, wy=lat=>(13.16-lat)*1000;
+const ROADS=[[1,[[13.035,77.597],[13.043,77.625],[13.022,77.665],[13.005,77.692],[12.978,77.700],[12.956,77.701],[12.935,77.684],[12.925,77.672],[12.917,77.623],[12.906,77.592],[12.913,77.560],[12.922,77.540],[12.945,77.522],[12.973,77.512],[13.003,77.525],[13.028,77.545],[13.040,77.572],[13.035,77.597]]],[1,[[12.917,77.623],[12.900,77.632],[12.873,77.646],[12.845,77.664],[12.815,77.690],[12.79,77.71]]],[1,[[12.972,77.595],[12.976,77.640],[12.960,77.700],[12.968,77.735],[12.982,77.760],[12.995,77.80]]],[1,[[12.960,77.575],[12.946,77.540],[12.930,77.510],[12.911,77.484],[12.890,77.450],[12.87,77.41]]],[1,[[12.985,77.592],[13.010,77.594],[13.035,77.597],[13.070,77.596],[13.100,77.598],[13.135,77.615],[13.17,77.64]]],[2,[[12.990,77.565],[13.020,77.535],[13.045,77.505],[13.075,77.47]]],[2,[[12.940,77.598],[12.905,77.600],[12.870,77.597],[12.83,77.585]]],[2,[[12.925,77.650],[12.912,77.675],[12.900,77.700],[12.880,77.745],[12.86,77.79]]],[2,[[12.972,77.595],[12.950,77.596],[12.925,77.594],[12.905,77.592]]],[2,[[12.978,77.640],[13.005,77.692]]],[2,[[12.935,77.610],[12.935,77.640],[12.925,77.672]]],[2,[[13.035,77.597],[13.060,77.640],[13.100,77.660]]]];
+const LAKES=[[12.936,77.668,.007,.012],[12.983,77.620,.003,.004],[13.045,77.590,.004,.006],[12.907,77.618,.004,.006],[12.945,77.740,.006,.008],[13.093,77.585,.005,.006],[12.912,77.497,.004,.005],[12.988,77.705,.004,.006]];
+const PARKS=[[12.976,77.593,.006,.009],[12.950,77.585,.006,.007],[13.010,77.585,.005,.007],[12.930,77.600,.003,.004]];
+const BASEMAP=(()=>{
+ const pl=pts=>pts.map(([a,b])=>`${wx(b).toFixed(1)},${wy(a).toFixed(1)}`).join(' ');
+ let s='<rect x="-4000" y="-4000" width="9000" height="9000" class="m-land"/>';
+ PARKS.forEach(([a,b,ra,rb])=>s+=`<ellipse cx="${wx(b).toFixed(1)}" cy="${wy(a).toFixed(1)}" rx="${(rb*974).toFixed(1)}" ry="${(ra*1000).toFixed(1)}" class="m-park"/>`);
+ LAKES.forEach(([a,b,ra,rb])=>s+=`<ellipse cx="${wx(b).toFixed(1)}" cy="${wy(a).toFixed(1)}" rx="${(rb*974).toFixed(1)}" ry="${(ra*1000).toFixed(1)}" class="m-lk"/>`);
+ LOC.forEach((L,i)=>{const r=rng(i+50);for(let k=-3;k<=3;k++){const o=k*.0045+(r()-.5)*.001;s+=`<polyline class="m-st" stroke-width="1.6" points="${pl([[L.lat+o,L.lng-.017],[L.lat+o,L.lng+.017]])}"/><polyline class="m-st" stroke-width="1.6" points="${pl([[L.lat-.016,L.lng+o],[L.lat+.016,L.lng+o]])}"/>`}});
+ ROADS.forEach(([c,p])=>s+=`<polyline points="${pl(p)}" class="m-re" stroke-width="${c===1?8:5}"/>`);
+ ROADS.forEach(([c,p])=>s+=`<polyline points="${pl(p)}" class="m-rd${c===1?' m-maj':''}" stroke-width="${c===1?5:3}"/>`);
+ return s;})();
+class MapView{
+ constructor(el,o={}){
+  this.el=el;this.o=o;this.mode=o.mode||'browse';this.v={x:200,y:190,z:2};this.groups=[];this.clusters=[];this.selId=null;this.hovId=null;this.pick=o.pick||null;this.ptrs=new Map();this.pending=null;this.raf=0;this.start=null;this.dragPin=false;this.suppress=false;this.mk=new Map();this.af=0;this.popUntil=0;
+  el.classList.add('map');el.tabIndex=0;el.setAttribute('role','application');el.setAttribute('aria-label',o.label||'Map. Drag to move, plus and minus keys to zoom.');
+  el.innerHTML=`<svg class="msvg" aria-hidden="true"><g>${BASEMAP}</g></svg><div class="mlab" aria-hidden="true"></div><div class="mrings" aria-hidden="true"></div><div class="mpins"></div><div class="mctl"><button type="button" data-z="1" aria-label="Zoom in">${ic('plus')}</button><button type="button" data-z="-1" aria-label="Zoom out">${ic('minus')}</button>${this.mode==='browse'?`<button type="button" data-z="0" aria-label="Show all results">${ic('locate')}</button>`:''}</div><span class="mnote">Stylised prototype map, not Google Maps</span>`;
+  this.svg=el.querySelector('svg');this.g=el.querySelector('g');this.lab=el.querySelector('.mlab');this.rings=el.querySelector('.mrings');this.pins=el.querySelector('.mpins');
+  this.ro=new ResizeObserver(()=>{if(this.pending&&el.clientWidth){const f=this.pending;this.pending=null;f()}this.draw()});this.ro.observe(el);
+  el.addEventListener('pointerdown',e=>this.down(e));el.addEventListener('pointermove',e=>this.move(e));el.addEventListener('pointerup',e=>this.up(e));el.addEventListener('pointercancel',e=>this.up(e));
+  el.addEventListener('wheel',e=>this.wheel(e),{passive:false});el.addEventListener('keydown',e=>this.key(e));el.addEventListener('click',e=>this.click(e));
+ }
+ destroy(){this.ro.disconnect();cancelAnimationFrame(this.raf);cancelAnimationFrame(this.af);clearTimeout(this.mt)}
+ animTo(t,dur=450){cancelAnimationFrame(this.af);const s0={...this.v};if(!this.W()||dur<=0||matchMedia('(prefers-reduced-motion: reduce)').matches){this.v=t;this.draw();return}const t0=performance.now(),ease=x=>1-Math.pow(1-x,3),step=now=>{const k=Math.min(1,(now-t0)/dur),q=ease(k);this.v={x:s0.x+(t.x-s0.x)*q,y:s0.y+(t.y-s0.y)*q,z:s0.z*Math.pow(t.z/s0.z,q)};this.draw();if(k<1)this.af=requestAnimationFrame(step)};this.af=requestAnimationFrame(step)}
+ W(){return this.el.clientWidth}H(){return this.el.clientHeight}
+ scr(lat,lng){const z=this.v.z;return[(wx(lng)-this.v.x)*z+this.W()/2,(wy(lat)-this.v.y)*z+this.H()/2]}
+ geo(sx,sy){const z=this.v.z,X=this.v.x+(sx-this.W()/2)/z,Y=this.v.y+(sy-this.H()/2)/z;return{lat:+(13.16-Y/1000).toFixed(6),lng:+(X/974+77.40).toFixed(6)}}
+ bounds(){const a=this.geo(0,0),b=this.geo(this.W(),this.H());return{north:a.lat,west:a.lng,south:b.lat,east:b.lng}}
+ req(){if(!this.raf)this.raf=requestAnimationFrame(()=>{this.raf=0;this.draw()})}
+ setData(list){this.popUntil=performance.now()+900;const m=new Map();for(const p of list){const k=p.lat.toFixed(4)+','+p.lng.toFixed(4);if(!m.has(k))m.set(k,{lat:p.lat,lng:p.lng,ps:[]});m.get(k).ps.push(p)}this.groups=[...m.values()];this.req()}
+ setSel(id){this.selId=id;this.req()}setHov(id){if(this.hovId!==id){this.hovId=id;this.req()}}
+ cz(z){return Math.max(1.4,Math.min(60,z))}
+ focus(lat,lng,z){const f=()=>this.animTo({x:wx(lng),y:wy(lat),z:this.cz(z??this.v.z)});if(this.W())f();else this.pending=f}
+ fitPts(pts,pad=56,maxZ=14){const f=()=>{let x0=1e9,x1=-1e9,y0=1e9,y1=-1e9;for(const [x,y] of pts){x0=Math.min(x0,x);x1=Math.max(x1,x);y0=Math.min(y0,y);y1=Math.max(y1,y)}const W=this.W(),H=this.H(),z=Math.min((W-pad*2)/Math.max(x1-x0,6),(H-pad*2)/Math.max(y1-y0,6));this.animTo({x:(x0+x1)/2,y:(y0+y1)/2,z:this.cz(Math.min(z,maxZ))},600)};if(this.W())f();else this.pending=f}
+ fit(list){this.fitPts((list&&list.length?list:LOC).map(p=>[wx(p.lng),wy(p.lat)]))}
+ zoomAt(f,sx,sy,anim){const W=this.W(),H=this.H();if(sx==null){sx=W/2;sy=H/2}const X=this.v.x+(sx-W/2)/this.v.z,Y=this.v.y+(sy-H/2)/this.v.z,z=this.cz(this.v.z*f),t={x:X-(sx-W/2)/z,y:Y-(sy-H/2)/z,z};if(anim)this.animTo(t,260);else{cancelAnimationFrame(this.af);this.v=t;this.req()}}
+ moved(){clearTimeout(this.mt);this.mt=setTimeout(()=>{if(this.o.onMove)this.o.onMove(this.bounds())},220)}
+ pd(){const a=[...this.ptrs.values()];return a.length===2?Math.hypot(a[0].x-a[1].x,a[0].y-a[1].y):0}
+ down(e){
+  if(e.button>0)return;
+  const pp=e.target.closest('.pin-pick');
+  if(!pp&&e.target.closest('.mctl,.pin,.clu'))return;
+  cancelAnimationFrame(this.af);this.dragPin=!!pp&&this.mode==='pick';
+  try{this.el.setPointerCapture(e.pointerId)}catch(_){}
+  this.ptrs.set(e.pointerId,{x:e.clientX,y:e.clientY});
+  this.start={x:e.clientX,y:e.clientY,v:{...this.v},moved:false,d:this.pd()};
+ }
+ move(e){
+  if(!this.ptrs.has(e.pointerId))return;this.ptrs.set(e.pointerId,{x:e.clientX,y:e.clientY});
+  if(this.ptrs.size===2){const d=this.pd();if(this.start.d){this.v={...this.v,z:this.cz(this.start.v.z*d/this.start.d)};this.start.moved=true;this.req()}else{this.start.d=d;this.start.v={...this.v}}return}
+  const dx=e.clientX-this.start.x,dy=e.clientY-this.start.y;
+  if(Math.abs(dx)+Math.abs(dy)>4)this.start.moved=true;if(!this.start.moved)return;
+  if(this.dragPin){const r=this.el.getBoundingClientRect();this.pick=this.geo(e.clientX-r.left,e.clientY-r.top);this.req();return}
+  this.v={...this.v,x:this.start.v.x-dx/this.v.z,y:this.start.v.y-dy/this.v.z};this.req();
+ }
+ up(e){
+  if(!this.ptrs.has(e.pointerId))return;this.ptrs.delete(e.pointerId);
+  if(this.ptrs.size===1){const [p]=this.ptrs.values();this.start={x:p.x,y:p.y,v:{...this.v},moved:true,d:0};return}
+  const st=this.start;this.start=null;if(!st)return;
+  if(this.dragPin){this.dragPin=false;if(this.pick&&this.o.onPick)this.o.onPick(this.pick.lat,this.pick.lng);return}
+  if(st.moved){this.moved();this.suppress=true;setTimeout(()=>{this.suppress=false},0);return}
+  if(e.type==='pointercancel')return;
+  if(this.mode==='pick'){const r=this.el.getBoundingClientRect();this.pick=this.geo(e.clientX-r.left,e.clientY-r.top);this.req();if(this.o.onPick)this.o.onPick(this.pick.lat,this.pick.lng)}
+  else if(this.mode==='browse'&&this.o.onSelect)this.o.onSelect(null);
+ }
+ wheel(e){if(this.o.ctrlWheel&&!e.ctrlKey&&!e.metaKey)return;e.preventDefault();const r=this.el.getBoundingClientRect();this.zoomAt(e.deltaY<0?1.2:1/1.2,e.clientX-r.left,e.clientY-r.top);this.moved()}
+ key(e){if(e.target!==this.el)return;const k=e.key,s=80/this.v.z;let h=true;
+  if(k==='ArrowLeft')this.v.x-=s;else if(k==='ArrowRight')this.v.x+=s;else if(k==='ArrowUp')this.v.y-=s;else if(k==='ArrowDown')this.v.y+=s;else if(k==='+'||k==='=')this.v.z=this.cz(this.v.z*1.4);else if(k==='-')this.v.z=this.cz(this.v.z/1.4);else h=false;
+  if(h){e.preventDefault();this.req();this.moved()}}
+ click(e){
+  if(this.suppress)return;
+  const z=e.target.closest('[data-z]');if(z){const d=+z.dataset.z;if(d===1)this.zoomAt(1.6,null,null,true);else if(d===-1)this.zoomAt(1/1.6,null,null,true);else this.fit(this.groups.flatMap(g=>g.ps));this.moved();return}
+  const g=e.target.closest('[data-g]');if(g){const grp=this.groups[+g.dataset.g];if(grp&&this.o.onSelect)this.o.onSelect(grp.ps.map(p=>p.id));return}
+  const c=e.target.closest('[data-c]');if(c){const cl=this.clusters[+c.dataset.c];if(!cl)return;const ps=cl.m.flatMap(m=>m.g.ps);
+   if(this.v.z>=40){if(this.o.onSelect)this.o.onSelect(ps.map(p=>p.id));return}
+   let x0=1e9,x1=-1e9,y0=1e9,y1=-1e9;for(const p of ps){const x=wx(p.lng),y=wy(p.lat);x0=Math.min(x0,x);x1=Math.max(x1,x);y0=Math.min(y0,y);y1=Math.max(y1,y)}const W=this.W(),H=this.H(),zf=Math.min((W-180)/Math.max(x1-x0,1),(H-180)/Math.max(y1-y0,1));this.animTo({x:(x0+x1)/2,y:(y0+y1)/2,z:this.cz(Math.max(zf,this.v.z*1.8))},450);this.moved()}
+ }
+ draw(){
+  const W=this.W(),H=this.H();if(!W||!H)return;const {x,y,z}=this.v;
+  this.g.setAttribute('transform',`translate(${(W/2-x*z).toFixed(1)} ${(H/2-y*z).toFixed(1)}) scale(${z.toFixed(4)})`);
+  this.svg.classList.toggle('zin',z>4.5);
+  this.lab.innerHTML=LOC.map(L=>{const [sx,sy]=this.scr(L.lat,L.lng);return sx<-90||sx>W+90||sy<-20||sy>H+20?'':`<span style="left:${sx.toFixed(0)}px;top:${sy.toFixed(0)}px">${L.n}</span>`}).join('');
+  let h='',rg='';
+  const hb=this.mode==='browse'&&this.o.work?this.o.work():null;
+  if(hb){const [hx,hy]=this.scr(hb.lat,hb.lng);rg=[45,30,15].map(m=>{const d=2*m/60*SPEED/ROADF*8.99*z;return d>40&&d<6000?`<div class="ring" style="left:${hx.toFixed(0)}px;top:${hy.toFixed(0)}px;width:${d.toFixed(0)}px;height:${d.toFixed(0)}px"><span>${m} min</span></div>`:''}).join('')+`<div class="hub" style="left:${hx.toFixed(0)}px;top:${hy.toFixed(0)}px" title="${esc(hb.n)}">${ic('brief')}</div>`}
+  this.rings.innerHTML=rg;
+  if(this.mode==='pick'){if(this.pick){const [sx,sy]=this.scr(this.pick.lat,this.pick.lng);h=`<div class="pin-pick" style="left:${sx}px;top:${sy}px" title="Drag to your building">${ic('home')}</div>`}}
+  else if(this.mode==='one'){const p=this.o.one,[sx,sy]=this.scr(p.lat,p.lng);if(p.exact)h=`<div class="pin-pick" style="left:${sx}px;top:${sy}px;pointer-events:none">${ic('home')}</div>`;else{const d=Math.max(28,2*2.7*z);h=`<div class="approx" style="left:${sx}px;top:${sy}px;width:${d}px;height:${d}px"></div>`}}
+  else{
+   const pts=[];this.groups.forEach((g,i)=>{const [sx,sy]=this.scr(g.lat,g.lng);if(sx>-70&&sx<W+70&&sy>-30&&sy<H+60)pts.push({g,i,sx,sy})});
+   const cl=[];for(const p of pts){const c=cl.find(c=>Math.abs(c.sx-p.sx)<62&&Math.abs(c.sy-p.sy)<36);if(c)c.m.push(p);else cl.push({sx:p.sx,sy:p.sy,m:[p]})}
+   this.clusters=cl;
+   const seen=new Set(),pop=performance.now()<this.popUntil;let nNew=0;
+   cl.forEach((c,ci)=>{const ids=c.m.flatMap(m=>m.g.ps.map(q=>q.id)),on=ids.includes(this.selId),hv=ids.includes(this.hovId),multi=c.m.length>1,key=(multi?'c':'g')+ids.slice().sort().join(',');
+    seen.add(key);let el=this.mk.get(key);
+    if(!el){el=document.createElement('button');el.type='button';el._pop=pop;if(pop){el.style.animationDelay=Math.min(nNew++,14)*25+'ms';el.addEventListener('animationend',()=>{el._pop=false;el.classList.remove('pop')},{once:true})}this.pins.appendChild(el);this.mk.set(key,el)}
+    el.className=(multi?'clu':'pin')+(on?' on':'')+(hv?' hov':'')+(el._pop?' pop':'');
+    el.style.left=c.sx.toFixed(0)+'px';el.style.top=c.sy.toFixed(0)+'px';
+    let lab,aria;
+    if(multi){el.dataset.c=ci;delete el.dataset.g;lab=String(ids.length);aria=ids.length+' homes in this area. Zoom in'}
+    else{const g=c.m[0].g;el.dataset.g=c.m[0].i;delete el.dataset.c;lab=g.ps.length>1?`${g.ps.length} homes`:short(g.ps[0]);aria=g.ps.length>1?g.ps.length+' homes at one location':g.ps[0].title+', '+lab}
+    if(el.textContent!==lab)el.textContent=lab;el.setAttribute('aria-label',aria);
+   });
+   for(const [k,el] of this.mk)if(!seen.has(k)){el.remove();this.mk.delete(k)}
+   return;
+  }
+  this.pins.innerHTML=h;
+ }
+}
+
+/* ---------- home ---------- */
+function viewHome(app){
+ const act=db.listings.filter(p=>p.status==='active');
+ const feat=[...act].sort((a,b)=>b.created-a.created).slice(0,8);
+ const stats=LOC.map(L=>{const ps=act.filter(p=>p.locality===L.n),rent=ps.filter(p=>p.type==='rent').map(p=>p.price).sort((a,b)=>a-b);return{L,rent:rent.length,sale:ps.length-rent.length,med:rent.length?rent[Math.floor((rent.length-1)/2)]:0}});
+ app.innerHTML=`<section class="hero"><div class="wrap hero-in"><div>
+  <h1>Find a place.<br><span>Not a broker.</span></h1>
+  <p class="lead">Rent or buy directly from owners in Bengaluru. Every approved home is pinned on the map, so you can judge the commute before you call.</p>
+  <form class="hs" data-form="home"><div class="seg" role="group" aria-label="Rent or buy" id="hseg">${['rent','sale'].map(t=>`<button type="button" data-act="hlisting" data-v="${t}" aria-pressed="${homeListing===t}">${t==='rent'?'Rent':'Buy'}</button>`).join('')}</div>
+   ${locInput('hq','','Locality, for example HSR Layout')}
+   <div class="hs-row"><label>Property type<select name="ptype"><option value="">Any type</option>${Object.entries(PTYPE).map(([k,l])=>`<option value="${k}">${l}</option>`).join('')}</select></label><label>Budget<select name="budget" id="hbud">${budgetOpts(homeListing)}</select></label><label>Commute to<select name="work"><option value="">Anywhere</option>${HUBS.map(h=>`<option value="${h.id}"${F.work===h.id?' selected':''}>${esc(h.s)}</option>`).join('')}</select></label></div>
+   <button class="btn pri full">${ic('search')} Search homes</button></form>
+  <p class="hint">Popular: ${['Koramangala','HSR Layout','Whitefield','Indiranagar'].map(n=>`<button data-act="goloc" data-n="${n}">${n}</button>`).join(' · ')}</p>
+ </div><div class="hero-map"><div id="hmap" class="mapbox"></div><div class="hm-cap"><b id="hcount" data-n="${act.length}">${act.length}</b> <b>homes</b> listed by owners</div></div></div></section>
+ <section class="band"><div class="wrap"><div class="sec-h"><h2>New on Property Beka Guru</h2><a href="#search">See all on the map</a></div><div class="rail">${feat.map((p,i)=>card(p,{i})).join('')}</div><p class="mut small">Demo listings are fictional. Photos are illustrations and locations are approximate.</p></div></section>
+ <section class="band" style="background:var(--sf);border-block:1px solid var(--line)"><div class="wrap"><div class="sec-h"><h2>Popular Bengaluru localities</h2><span class="mut small">Counts and typical rent from live listings</span></div>
+  <div class="locs">${stats.map(s=>`<button data-act="goloc" data-n="${s.L.n}"><b>${s.L.n}</b><small>${s.rent} for rent · ${s.sale} for sale · ${s.L.pin}</small><span class="rt">${s.med?compact(s.med):'–'}<small>typical rent</small></span></button>`).join('')}</div></div></section>
+ <section class="band"><div class="wrap"><div class="sec-h"><h2>How zero brokerage works</h2></div><div class="how">
+  <div><h3>Owners list for free</h3><p>Every listing is checked by our team before it goes live, and stale listings are flagged when owners stop confirming them.</p></div>
+  <div><h3>You talk to the owner</h3><p>Send an enquiry or ask for a visit. Phone numbers stay private until the owner chooses to share them.</p></div>
+  <div><h3>No brokerage, ever</h3><p>No middleman, so no month of rent as a fee. You agree terms directly with the owner.</p></div></div></div></section>
+ <section class="band cta"><div class="wrap"><div><h2>Own a home in Bengaluru?</h2><p>List it in about five minutes. Free, and tenants reach you directly.</p></div><a class="btn" href="#post">Post your property</a></div></section>
+ <footer><div class="wrap"><span>Property Beka Guru · Find a place. Not a broker.</span><span>Prototype: data is fictional and saved only in this browser.</span><button class="lnk" data-act="reset">Reset prototype data</button></div></footer>`;
+ const hm=new MapView($('#hmap'),{mode:'browse',ctrlWheel:true,label:'Map of listed homes',onSelect:ids=>{if(!ids)return;if(ids.length===1)location.hash='p-'+ids[0];else{const p=byId(ids[0]);F={...f0(),listing:p.type,center:{lat:p.lat,lng:p.lng}};go('search')}}});
+ maps.push(hm);hm.setData(act.filter(p=>p.type==='rent'));hm.fit(LOC);
+ const hc=$('#hcount'),n=+hc.dataset.n;if(!matchMedia('(prefers-reduced-motion: reduce)').matches){const t0=performance.now(),tick=now=>{const k=Math.min(1,(now-t0)/900);if(!document.contains(hc))return;hc.textContent=Math.round(n*(1-Math.pow(1-k,3)));if(k<1)requestAnimationFrame(tick)};requestAnimationFrame(tick)}
+}
+function budgetOpts(t){return `<option value="">Any budget</option>`+BUDGET[t].map(([v,l])=>`<option value="${v}">${l}</option>`).join('')}
+
+/* ---------- details ---------- */
+function recordView(p){if(p.owner===me||p.status!=='active')return;const who=me||'guest',d=today();if(!db.views.some(v=>v.id===p.id&&v.who===who&&v.day===d)){db.views.push({id:p.id,who,day:d,ts:Date.now()});save()}}
+function viewDetail(app,id){
+ const p=byId(id);
+ if(!p||(p.status!=='active'&&p.owner!==me&&!isAdmin())){app.innerHTML=`<div class="wrap pagecenter"><h1>This home isn't available</h1><p class="mut">The owner may have rented it out, sold it or taken it down.</p><a class="btn pri" href="#search">Browse homes</a></div>`;return}
+ recordView(p);
+ const src=imgs(p),own=p.owner===me,u=db.users[p.owner]||{name:'Owner',since:today()},fv=isFav(p.id),t=today();
+ const feat=[['car',PARKING[p.parking]],['zap',POWER[p.power]],['drop',WATER[p.water]],['sun',p.balconies?p.balconies+(p.balconies>1?' balconies':' balcony'):'No balcony'],['paw',PETS[p.pets]]];
+ const sim=db.listings.filter(q=>q.id!==p.id&&q.status==='active'&&q.type===p.type&&km(q,p)<6).sort((a,b)=>km(a,p)-km(b,p)).slice(0,4);
+ app.innerHTML=`<div class="wrap det"><a class="back-l" href="#search">${ic('chevL')} Back to results</a>
+ ${p.status!=='active'?`<div class="note ${p.status==='rejected'?'bad':'warn'}"><b>${STATUS[p.status]}.</b> ${p.status==='pending'?'This listing is waiting for review and is not public yet.':p.status==='rejected'?'Reason: '+esc(p.reason||'not given')+'. Edit it and resubmit from your dashboard.':'It no longer appears in search.'} Only the owner${isAdmin()?' and admins':''} can see this page.</div>`:''}
+ ${p.demo?'<div class="note">Fictional demo listing. Photos are illustrations and the map shows an approximate area.</div>':''}
+ <div class="gal"><div class="gal-s" id="gal" tabindex="0" aria-label="Photos, use arrow keys to browse">${src.map((s,i)=>`<img src="${s}" alt="Photo ${i+1} of ${src.length}" ${i>1?'loading="lazy"':''}>`).join('')}</div>${src.length>1?`<button class="gal-b l" data-act="gal" data-d="-1" aria-label="Previous photo">${ic('chevL')}</button><button class="gal-b r" data-act="gal" data-d="1" aria-label="Next photo">${ic('chevR')}</button>`:''}<span class="gal-c" id="galc">1 / ${src.length}</span></div>
+ <div class="det-g"><div class="det-m"><h1>${esc(p.title)}</h1><p class="loc">${ic('pin')} ${esc(p.exact&&p.building?p.building+', ':'')}${esc(p.locality)}, ${esc(p.city)} ${esc(p.pin)}</p>
+  <div class="kf"><div><small>Configuration</small><b>${bhkL(p)}, ${p.baths} bath</b></div><div><small>${p.areaType==='carpet'?'Carpet':'Built-up'} area</small><b>${p.area.toLocaleString('en-IN')} sq ft</b></div><div><small>Furnishing</small><b>${FURN[p.furnish]}</b></div><div><small>Type</small><b>${PTYPE[p.ptype]}</b></div><div><small>Floor</small><b>${p.floor==null?'–':p.floor===0?'Ground':p.floor}${p.floors?' of '+p.floors:''}</b></div><div><small>${p.type==='rent'?'Available':'Possession'}</small><b>${p.avail<=t?'Now':fmtDate(p.avail)}</b></div></div>
+  <h2>About this home</h2><p class="desc">${esc(p.desc||'The owner has not added a description.')}</p>
+  <h2>Amenities and features</h2><ul class="amen">${p.amen.map(a=>AMAP[a]).filter(Boolean).map(a=>`<li>${ic(a[2])} ${a[1]}</li>`).join('')}${feat.map(([i,l])=>`<li>${ic(i)} ${l}</li>`).join('')}</ul>
+  <h2>Location</h2><p class="mut" style="margin-top:0">${p.exact?'The owner chose to show the exact building.':'The circle shows the approximate area. The owner shares the exact address when you connect.'}</p><div id="dmap" class="mapbox sm"></div>
+ </div><aside class="det-a"><div class="pbox"><div class="pbig">${p.type==='rent'?inr(p.price)+' <span>/month</span>':compact(p.price)+` <span>${inr(p.price)}</span>`}</div>
+  <div class="rows">${p.type==='rent'?`<div><span>Security deposit</span><span>${p.deposit?inr(p.deposit):'None'}</span></div>`:`<div><span>Price per sq ft</span><span>${inr(p.price/p.area)}</span></div>`}<div><span>Maintenance</span><span>${p.maint?inr(p.maint)+'/month':'Included'}</span></div><div><span>Price negotiable</span><span>${p.nego?'Yes':'No'}</span></div><div><span>Brokerage</span><span>None</span></div>${hubOf(F.work)?`<div><span>Drive to ${esc(hubOf(F.work).s)}</span><span>about ${cmin(p,hubOf(F.work))} min</span></div>`:''}</div>
+  ${own?`<a class="btn pri full" href="#edit-${p.id}">Edit listing</a><a class="btn full" href="#dashboard" data-act="tab" data-t="listings">Manage in dashboard</a>`:p.status==='active'?`<button class="btn pri full" data-act="enquire" data-id="${p.id}">${ic('msg')} Contact owner</button><button class="btn full" data-act="visit" data-id="${p.id}">${ic('cal')} Request a visit</button><div class="acts2"><button class="btn" data-act="fav" data-id="${p.id}" aria-pressed="${fv}">${ic('heart')} <span>${fv?'Saved':'Save'}</span></button><button class="btn" data-act="share">${ic('share')} Share</button></div>`:''}
+ </div><div class="owner"><span class="av">${esc(u.name[0])}</span><b>${esc(first(p.owner))}${own?' (you)':''}</b><span>${u.verify==='verified'?`<span class="vf">${ic('badge')} Verified owner</span>`:'<span class="mut small">Owner, not yet verified</span>'}</span><p>Member since ${fmtDate(u.since)}. Availability confirmed ${ago(p.confirmed)}. Phone numbers are never shown publicly.</p></div>
+ ${hubOf(F.work)?'':`<button class="lnk" data-act="commute">${ic('brief')} Add your workplace to see the commute</button>`}
+ ${own||p.status!=='active'?'':`<button class="lnk" data-act="report" data-id="${p.id}">${ic('flag')} Report this listing</button>`}</aside></div>
+ ${sim.length?`<section class="sim"><h2>Similar homes nearby</h2><div class="rail">${sim.map(q=>card(q)).join('')}</div></section>`:''}</div>`;
+ const dm=new MapView($('#dmap'),{mode:'one',one:p,ctrlWheel:true,label:'Location map'});maps.push(dm);dm.focus(p.lat,p.lng,11);
+ const g=$('#gal');g.addEventListener('scroll',()=>{const i=Math.round(g.scrollLeft/(g.firstElementChild.clientWidth||1));$('#galc').textContent=`${Math.min(i+1,src.length)} / ${src.length}`},{passive:true});
+ g.addEventListener('keydown',e=>{if(e.key==='ArrowRight'||e.key==='ArrowLeft'){e.preventDefault();g.scrollBy({left:(e.key==='ArrowRight'?1:-1)*g.firstElementChild.clientWidth,behavior:'smooth'})}});
+}
+function enquireModal(p){openModal(`<h2 id="dlg-t">Contact the owner</h2><p class="mut small" style="margin:0">${esc(p.title)}. Your message goes to ${esc(first(p.owner))} through Property Beka Guru; your email stays private.</p><form data-form="enq" data-id="${p.id}"><div class="fld"><label for="em">Message</label><textarea id="em" name="msg" maxlength="1000" required>Hi, is this home still available? I'd like to know more about it.</textarea></div><div class="fld"><label for="ep">Your phone number (optional)</label><input id="ep" name="phone" type="tel" inputmode="tel" placeholder="+91 98xxx xxxxx" autocomplete="tel"><p class="hl">Shared only with this owner.</p></div><div class="hp" aria-hidden="true"><input class="hpi" name="website" tabindex="-1" autocomplete="off"></div><div class="fa"><button type="button" class="btn" data-act="close">Cancel</button><button class="btn pri">Send enquiry</button></div></form>`)}
+function visitModal(p){openModal(`<h2 id="dlg-t">Request a visit</h2><p class="mut small" style="margin:0">${esc(p.title)}. The owner confirms or suggests another time.</p><form data-form="visit" data-id="${p.id}"><div class="fr"><div class="fld"><label for="vd">Preferred date</label><input id="vd" name="date" type="date" min="${addDays(1)}" max="${addDays(60)}" value="${addDays(2)}" required></div><div class="fld"><label for="vs">Time of day</label><select id="vs" name="slot"><option value="morning">Morning, 9 to 12</option><option value="afternoon">Afternoon, 12 to 4</option><option value="evening">Evening, 4 to 7</option></select></div></div><div class="fld"><label for="vn">Note for the owner (optional)</label><textarea id="vn" name="note" maxlength="500" style="min-height:80px"></textarea></div><div class="fld"><label for="vp">Phone number (optional)</label><input id="vp" name="phone" type="tel" inputmode="tel" autocomplete="tel"></div><div class="hp" aria-hidden="true"><input class="hpi" name="website" tabindex="-1" autocomplete="off"></div><div class="fa"><button type="button" class="btn" data-act="close">Cancel</button><button class="btn pri">Send request</button></div></form>`)}
+function reportModal(p){openModal(`<h2 id="dlg-t">Report this listing</h2><form data-form="report" data-id="${p.id}"><div class="fld"><label for="rr">What's wrong?</label><select id="rr" name="reason"><option value="unavailable">Already rented or sold</option><option value="fraud">Looks fraudulent or asks for money upfront</option><option value="duplicate">Duplicate listing</option><option value="incorrect">Wrong price, photos or details</option><option value="broker">Posted by a broker</option><option value="other">Something else</option></select></div><div class="fld"><label for="rd">Details (optional)</label><textarea id="rd" name="details" maxlength="1000" style="min-height:80px"></textarea></div><div class="fa"><button type="button" class="btn" data-act="close">Cancel</button><button class="btn pri">Send report</button></div></form>`)}
+const PHONE=/^\+?[0-9][0-9 ]{8,15}$/;
+const recentBy=(arr,key)=>arr.filter(e=>e[key]===me&&Date.now()-e.ts<36e5).length;
+
+/* ---------- post / edit wizard ---------- */
+const STEPS=['Basics','Location','Pricing','Features','Photos','Review'];
+const blank=()=>({type:'rent',ptype:'apartment',title:'',bhk:2,baths:2,area:'',areaType:'carpet',floor:'',floors:'',furnish:'semi_furnished',desc:'',locality:'',pin:'',address:'',unit:'',building:'',lat:null,lng:null,exact:false,price:'',deposit:'',maint:'',avail:today(),nego:false,parking:'car',power:'partial',water:'both',balconies:1,pets:'on_request',amen:['lift','security'],photos:[]});
+const fromListing=p=>({type:p.type,ptype:p.ptype,title:p.title,bhk:p.bhk,baths:p.baths,area:p.area,areaType:p.areaType,floor:p.floor??'',floors:p.floors??'',furnish:p.furnish,desc:p.desc,locality:p.locality,pin:p.pin,address:p.priv?.address||'',unit:p.priv?.unit||'',building:p.building||'',lat:p.priv?.lat??p.lat,lng:p.priv?.lng??p.lng,exact:p.exact,price:p.price,deposit:p.deposit||'',maint:p.maint||'',avail:p.avail,nego:p.nego,parking:p.parking,power:p.power,water:p.water,balconies:p.balconies,pets:p.pets,amen:[...p.amen],photos:[...p.photos]});
+let errs={},dsT=0;
+const saveDraft=()=>{if(editId)return;clearTimeout(dsT);dsT=setTimeout(()=>{LS.set('draft',draft);LS.set('draftStep',step);const s=$('#psave');if(s)s.textContent='Draft saved on this device'},400)};
+function gate(t,b){return `<div class="wrap pagecenter"><h1>${t}</h1><p class="mut">${b}</p><button class="btn pri" data-act="signin-open">Sign in</button></div>`}
+function viewPost(app,id){
+ if(!me){app.innerHTML=gate('Sign in to post a property','Listing is free. The same account lets you browse, save homes and post your own.');return}
+ if(db.users[me].suspended){app.innerHTML=`<div class="wrap pagecenter"><h1>Your account is suspended</h1><p class="mut">Suspended accounts cannot post or edit listings.</p></div>`;return}
+ if(id){const p=byId(id);if(!p||p.owner!==me){app.innerHTML=`<div class="wrap pagecenter"><h1>You can only edit your own listings</h1><a class="btn pri" href="#dashboard">Go to dashboard</a></div>`;return}if(editId!==id){editId=id;draft=fromListing(p);step=0;errs={}}}
+ else if(editId!==null||!draft){editId=null;draft=LS.get('draft',null)||blank();step=Math.min(LS.get('draftStep',0),5);errs={}}
+ const p=id&&byId(id);
+ app.innerHTML=`<div class="wrap post"><div class="post-h"><h1>${id?'Edit listing':'Post your property'}</h1><p class="mut">${id?(p.status==='active'?'Saving changes sends a live listing back for a quick review.':'Update the details and save.'):'Free and broker-free. Your listing goes live after a quick review.'}</p></div>
+ <ol class="steps">${STEPS.map((s,i)=>`<li class="${i===step?'on':i<step?'done':''}"><button data-act="goto" data-i="${i}"${i>step?' disabled':''} aria-current="${i===step?'step':'false'}">${i+1}. ${s}</button></li>`).join('')}</ol>
+ <div id="pb"></div><div class="post-f"><button class="btn ghost" data-act="pback"${step===0?' disabled':''}>Back</button><span class="mut small" id="psave">${id?'':'Drafts are saved on this device'}</span><button class="btn pri" data-act="pnext">${step===5?(id?'Save changes':'Submit for review'):'Continue'}</button></div></div>`;
+ renderStep();
+}
+const fld=(label,key,input,hint='',priv=false)=>`<div class="fld${errs[key]?' bad':''}"><label for="f-${key}">${label}${priv?`<span class="priv">${ic('eye')} Private</span>`:''}</label>${input}${hint?`<p class="hl">${hint}</p>`:''}${errs[key]?`<p class="err" role="alert">${esc(errs[key])}</p>`:''}</div>`;
+const inp=(key,type='text',a='')=>`<input id="f-${key}" type="${type}" data-d="${key}" value="${esc(draft[key])}" ${a}>`;
+const sel2=(key,opts)=>`<select id="f-${key}" data-d="${key}">${Object.entries(opts).map(([v,l])=>`<option value="${v}"${String(draft[key])===String(v)?' selected':''}>${l}</option>`).join('')}</select>`;
+function renderStep(){
+ const d=draft,pb=$('#pb');let h='';
+ maps=maps.filter(m=>{if(m.isPick){m.destroy();return false}return true});
+ if(step===0){
+  h=`<div class="fs"><h2>Basics</h2>
+  <div class="fld"><span class="lb">I want to</span><div class="radios">${[['rent','Rent it out'],['sale','Sell it']].map(([v,l])=>`<label><input type="radio" name="type" data-d="type" value="${v}"${d.type===v?' checked':''}> ${l}</label>`).join('')}</div></div>
+  <div class="fr">${fld('Property type','ptype',sel2('ptype',PTYPE))}${fld('Bedrooms','bhk',sel2('bhk',{0:'Studio / 1 RK',1:'1 BHK',2:'2 BHK',3:'3 BHK',4:'4 BHK',5:'5 BHK',6:'6+ BHK'}))}${fld('Bathrooms','baths',sel2('baths',{1:'1',2:'2',3:'3',4:'4',5:'5+'}))}</div>
+  ${fld('Listing title','title',inp('title','text','maxlength="100" placeholder="For example, 2 BHK with balcony near HSR BDA Complex"'),'10 to 100 characters. Mention what makes it stand out.')}
+  <div class="fr">${fld('Area in sq ft','area',inp('area','number','min="100" max="100000" inputmode="numeric"'))}${fld('Area type','areaType',sel2('areaType',{carpet:'Carpet area',built_up:'Built-up area',super_built_up:'Super built-up area'}))}${fld('Floor','floor',inp('floor','number','min="0" max="150" placeholder="0 for ground"'))}${fld('Total floors','floors',inp('floors','number','min="0" max="150"'))}</div>
+  <div class="fld"><span class="lb">Furnishing</span><div class="radios">${Object.entries(FURN).map(([v,l])=>`<label><input type="radio" name="furnish" data-d="furnish" value="${v}"${d.furnish===v?' checked':''}> ${l}</label>`).join('')}</div></div>
+  ${fld('Description (optional)','desc',`<textarea id="f-desc" data-d="desc" maxlength="2000" placeholder="Layout, light, nearby schools and offices, who it suits">${esc(d.desc)}</textarea>`)}</div>`;
+ }else if(step===1){
+  h=`<div class="fs"><h2>Location</h2><p class="mut" style="margin:0">Search the locality, then drag the pin onto your building. Tenants filter by map area, so an accurate pin matters.</p>
+  <div class="fr"><div class="fld${errs.locality?' bad':''}"><label for="pq">Locality</label>${locInput('pq',d.locality,'For example, Koramangala')}${errs.locality?`<p class="err" role="alert">${esc(errs.locality)}</p>`:''}</div>${fld('PIN code','pin',inp('pin','text','inputmode="numeric" maxlength="6" placeholder="560034"'))}</div>
+  <div class="fr">${fld('Street address','address',inp('address','text','maxlength="300" placeholder="Street, landmark"'),'Only admins see this, to check the listing.',true)}${fld('Flat or house number','unit',inp('unit','text','maxlength="40"'),'Never shown publicly.',true)}</div>
+  <div class="fld${errs.map?' bad':''}"><span class="lb">Pin your building</span><div id="pmap" class="pmap"></div><div class="coords"><span id="coords">${d.lat!=null?`Pin at ${d.lat.toFixed(5)}, ${d.lng.toFixed(5)}`:'No pin yet. Click the map at your building.'}</span><button type="button" class="btn sm" data-act="pin-loc">${ic('locate')} Put pin at locality centre</button></div>${errs.map?`<p class="err" role="alert">${esc(errs.map)}</p>`:''}</div>
+  <label class="consent"><input type="checkbox" data-d="exact"${d.exact?' checked':''}><span><b>Show the exact building on the public map</b>Leave this off to show only an approximate area of about 100 m. Your flat number and street address stay private either way.</span></label>
+  ${fld('Building or society name (optional)','building',inp('building','text','maxlength="100"'),'Shown only if you share the exact location.')}</div>`;
+ }else if(step===2){
+  const rent=d.type==='rent';
+  h=`<div class="fs"><h2>Pricing</h2><div class="fr">${fld(rent?'Monthly rent (₹)':'Sale price (₹)','price',inp('price','number','min="0" inputmode="numeric"'),`<span id="pfmt">${+d.price?(rent?inr(d.price)+' per month':compact(+d.price)+' · '+inr(d.price)):''}</span>`)}${rent?fld('Security deposit (₹)','deposit',inp('deposit','number','min="0" inputmode="numeric"'),'Leave empty if there is no deposit.'):''}${fld('Maintenance per month (₹)','maint',inp('maint','number','min="0" inputmode="numeric"'),'Leave empty if included.')}${fld(rent?'Available from':'Possession from','avail',inp('avail','date',`min="${addDays(-30)}" max="${addDays(365)}"`))}</div>
+  <label class="consent"><input type="checkbox" data-d="nego"${d.nego?' checked':''}><span><b>Price is negotiable</b>Shown on the listing so tenants and buyers know they can make an offer.</span></label></div>`;
+ }else if(step===3){
+  h=`<div class="fs"><h2>Features</h2><div class="fr">${fld('Parking','parking',sel2('parking',PARKING))}${fld('Power backup','power',sel2('power',POWER))}${fld('Water supply','water',sel2('water',WATER))}${fld('Balconies','balconies',sel2('balconies',{0:'None',1:'1',2:'2',3:'3',4:'4+'}))}${fld('Pet policy','pets',sel2('pets',PETS))}</div>
+  <div class="fld"><span class="lb">Amenities</span><div class="checks">${AMEN.map(([k,l])=>`<label><input type="checkbox" data-amen="${k}"${d.amen.includes(k)?' checked':''}> ${l}</label>`).join('')}</div></div></div>`;
+ }else if(step===4){
+  h=`<div class="fs"><h2>Photos</h2><div class="drop" id="drop" tabindex="0" role="button" aria-label="Add photos">${ic('upload')}<b>Drag photos here, or click to browse</b><span class="small">JPEG, PNG or WebP, at least 400 px wide and up to 12 MB each. Up to 10 photos; they're resized on your device.</span></div><input type="file" id="pfile" accept="image/jpeg,image/png,image/webp" multiple hidden>
+  ${d.photos.length<10?'<button type="button" class="lnk" data-act="samples">No photos handy? Add sample illustrations for testing</button>':''}
+  ${errs.photos?`<p class="err" role="alert" style="color:var(--bad);margin:0">${esc(errs.photos)}</p>`:''}
+  ${d.photos.length?`<p class="mut small" style="margin:0">The first photo is the cover. Drag to reorder or use the arrows.</p><ul class="thumbs" id="thumbs">${d.photos.map((pid,i)=>`<li draggable="true" data-i="${i}"><img src="${photoSrc(pid)}" alt="Photo ${i+1}">${i===0?'<span class="tag">Cover</span>':''}<div class="tacts"><button type="button" data-act="ph-move" data-i="${i}" data-d="-1" aria-label="Move earlier"${i===0?' disabled':''}>${ic('chevL')}</button>${i?`<button type="button" data-act="ph-cover" data-i="${i}">Make cover</button>`:'<span></span>'}<button type="button" data-act="ph-move" data-i="${i}" data-d="1" aria-label="Move later"${i===d.photos.length-1?' disabled':''}>${ic('chevR')}</button><button type="button" data-act="ph-del" data-i="${i}" aria-label="Remove photo">${ic('trash')}</button></div></li>`).join('')}</ul>`:''}</div>`;
+ }else{
+  const rent=d.type==='rent',e=(s)=>`<button type="button" class="btn sm ghost" data-act="goto" data-i="${s}">Edit</button>`;
+  h=`<div class="fs"><h2>Review your listing</h2><p class="mut" style="margin:0">This is what tenants and buyers will see, apart from the private fields. ${editId&&byId(editId).status==='active'?'Saving sends it back for review.':'After you submit, our team reviews it before it goes live.'}</p><div class="rv">
+  <section><h3>Photos</h3><div class="strip">${d.photos.map(pid=>`<img src="${photoSrc(pid)}" alt="">`).join('')}</div>${e(4)}</section>
+  <section><h3>Basics</h3><div><b>${esc(d.title)}</b><dl style="margin-top:8px"><dt>Listing</dt><dd>${rent?'For rent':'For sale'}, ${PTYPE[d.ptype]}</dd><dt>Size</dt><dd>${bhkL(d)}, ${d.baths} bath, ${(+d.area).toLocaleString('en-IN')} sq ft</dd><dt>Floor</dt><dd>${d.floor===''?'–':d.floor}${d.floors!==''?' of '+d.floors:''}</dd><dt>Furnishing</dt><dd>${FURN[d.furnish]}</dd></dl>${d.desc?`<p class="desc small" style="margin-top:8px">${esc(d.desc)}</p>`:''}</div>${e(0)}</section>
+  <section><h3>Location</h3><dl><dt>Locality</dt><dd>${esc(d.locality)}, Bengaluru ${esc(d.pin)}</dd><dt>Public map</dt><dd>${d.exact?'Exact building'+(d.building?', '+esc(d.building):''):'Approximate area, about 100 m'}</dd><dt>Private</dt><dd>${esc(d.unit?d.unit+', ':'')}${esc(d.address)}</dd></dl>${e(1)}</section>
+  <section><h3>Pricing</h3><dl><dt>${rent?'Rent':'Price'}</dt><dd>${rent?inr(d.price)+'/month':compact(+d.price)}</dd>${rent?`<dt>Deposit</dt><dd>${+d.deposit?inr(d.deposit):'None'}</dd>`:''}<dt>Maintenance</dt><dd>${+d.maint?inr(d.maint)+'/month':'Included'}</dd><dt>Available</dt><dd>${d.avail<=today()?'Now':fmtDate(d.avail)}</dd><dt>Negotiable</dt><dd>${d.nego?'Yes':'No'}</dd></dl>${e(2)}</section>
+  <section><h3>Features</h3><dl><dt>Parking</dt><dd>${PARKING[d.parking]}</dd><dt>Power</dt><dd>${POWER[d.power]}</dd><dt>Water</dt><dd>${WATER[d.water]}</dd><dt>Pets</dt><dd>${PETS[d.pets]}</dd><dt>Amenities</dt><dd>${d.amen.map(a=>AMAP[a][1]).join(', ')||'None'}</dd></dl>${e(3)}</section></div></div>`;
+ }
+ pb.innerHTML=h;
+ if(step===1){
+  const pm=new MapView($('#pmap'),{mode:'pick',pick:d.lat!=null?{lat:d.lat,lng:d.lng}:null,label:'Pin your building. Click the map or drag the pin.',onPick:(lat,lng)=>{draft.lat=lat;draft.lng=lng;if(errs.map){delete errs.map;const er=$('#pmap').parentElement.querySelector('.err');if(er)er.remove();$('#pmap').closest('.fld').classList.remove('bad')}$('#coords').textContent=`Pin at ${lat.toFixed(5)}, ${lng.toFixed(5)}`;saveDraft()}});
+  pm.isPick=true;maps.push(pm);
+  const L=LOC.find(l=>l.n.toLowerCase()===String(d.locality).trim().toLowerCase());
+  if(d.lat!=null)pm.focus(d.lat,d.lng,22);else if(L)pm.focus(L.lat,L.lng,14);else pm.fit(LOC);
+ }
+ if(step===4)bindPhotos();
+ const fe=pb.querySelector('.bad input,.bad select,.bad textarea');if(fe)fe.focus();
+}
+function validate(i){
+ const d=draft,e={};
+ if(i===0){const t=d.title.trim();if(t.length<10)e.title='Use at least 10 characters.';else if(t.length>100)e.title='Keep it under 100 characters.';const a=+d.area;if(!(a>=100&&a<=100000))e.area='Enter the area in square feet, 100 or more.';if(d.floor!==''&&d.floors!==''&&+d.floor>+d.floors)e.floor='The floor cannot be higher than the total floors.';}
+ if(i===1){if(String(d.locality).trim().length<2)e.locality='Choose or type the locality.';if(!/^[1-9][0-9]{5}$/.test(d.pin))e.pin='Enter a 6-digit PIN code.';if(d.address.trim().length<5)e.address='Enter the street address (at least 5 characters).';if(d.lat==null||!inBlr(d.lat,d.lng))e.map='Place the pin on your building. It must be within Bengaluru.';}
+ if(i===2){const p=+d.price,rent=d.type==='rent';if(!(p>0))e.price=rent?'Enter the monthly rent.':'Enter the sale price.';else if(rent&&(p<1000||p>2000000))e.price='Monthly rent should be between ₹1,000 and ₹20,00,000.';else if(!rent&&(p<500000||p>2e9))e.price='Sale price should be between ₹5 L and ₹200 Cr.';if(d.deposit!==''&&+d.deposit<0)e.deposit='Deposit cannot be negative.';if(d.maint!==''&&+d.maint<0)e.maint='Maintenance cannot be negative.';if(!d.avail)e.avail='Choose a date.';}
+ if(i===4){if(!d.photos.length)e.photos='Add at least one photo.';}
+ return e;
+}
+function stepGo(n){step=n;errs={};saveDraft();viewPost($('#app'),editId);window.scrollTo(0,0)}
+function pnext(){
+ const e=validate(step);if(Object.keys(e).length){errs=e;renderStep();return}
+ if(step<5)return stepGo(step+1);
+ for(let i=0;i<5;i++){const x=validate(i);if(Object.keys(x).length){errs=x;step=i;viewPost($('#app'),editId);return}}
+ const d=draft,pub=v=>d.exact?v:Math.round(v*1000)/1000;
+ const base={type:d.type,ptype:d.ptype,title:d.title.trim(),bhk:+d.bhk,baths:+d.baths,area:+d.area,areaType:d.areaType,floor:d.floor===''?null:+d.floor,floors:d.floors===''?null:+d.floors,furnish:d.furnish,desc:d.desc.trim(),locality:String(d.locality).trim(),city:'Bengaluru',pin:d.pin,lat:pub(d.lat),lng:pub(d.lng),exact:!!d.exact,building:d.exact?d.building.trim():'',priv:{address:d.address.trim(),unit:d.unit.trim(),lat:d.lat,lng:d.lng},price:+d.price,deposit:d.type==='rent'?+(d.deposit||0):0,maint:+(d.maint||0),avail:d.avail,nego:!!d.nego,parking:d.parking,power:d.power,water:d.water,balconies:+d.balconies,pets:d.pets,amen:[...d.amen],photos:[...d.photos]};
+ if(editId){const p=byId(editId),was=p.status;Object.assign(p,base);if(was==='active'||was==='rejected')p.status='pending';p.reason='';save();toast(was==='active'?'Saved. Your listing is back in review and reappears once approved.':was==='rejected'?'Saved and resubmitted for review.':'Changes saved.');editId=null;draft=null;dashTab='listings';go('dashboard');return}
+ if(db.listings.filter(p=>p.owner===me&&!p.demo&&Date.now()-p.created<864e5).length>=5){toast('You can post up to 5 listings a day. Please try again tomorrow.');return}
+ const p={id:uid(),owner:me,demo:false,status:'pending',created:Date.now(),confirmed:Date.now(),reason:'',...base};
+ db.listings.unshift(p);save();draft=null;LS.del('draft');LS.del('draftStep');step=0;dashTab='listings';
+ toast('Submitted for review. In this prototype, sign in as Site Admin to approve it.');go('dashboard');
+}
+function bindPhotos(){
+ const dz=$('#drop'),fi=$('#pfile');if(!dz)return;
+ dz.addEventListener('click',()=>fi.click());dz.addEventListener('keydown',e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();fi.click()}});
+ fi.addEventListener('change',()=>{handleFiles(fi.files);fi.value=''});
+ dz.addEventListener('dragover',e=>{e.preventDefault();dz.classList.add('over')});dz.addEventListener('dragleave',()=>dz.classList.remove('over'));
+ dz.addEventListener('drop',e=>{e.preventDefault();dz.classList.remove('over');if(e.dataTransfer.files.length)handleFiles(e.dataTransfer.files)});
+ let from=-1;
+ $$('#thumbs li').forEach(li=>{li.addEventListener('dragstart',e=>{from=+li.dataset.i;li.classList.add('dragging');try{e.dataTransfer.setData('text/plain',String(from))}catch(_){}});li.addEventListener('dragend',()=>li.classList.remove('dragging'));li.addEventListener('dragover',e=>e.preventDefault());li.addEventListener('drop',e=>{e.preventDefault();const to=+li.dataset.i;if(from>=0&&from!==to){const a=draft.photos,[m]=a.splice(from,1);a.splice(to,0,m);saveDraft();renderStep()}from=-1})});
+}
+async function handleFiles(list){
+ const files=[...list],room=10-draft.photos.length;if(room<=0){toast('You already have 10 photos.');return}
+ if(files.length>room)toast(`Only ${room} more photo${room>1?'s':''} fit. The rest were skipped.`);
+ let bad=0;
+ for(const f of files.slice(0,room)){
+  if(!/^image\/(jpeg|png|webp)$/.test(f.type)){toast(`${f.name}: use a JPEG, PNG or WebP image.`);bad++;continue}
+  if(f.size>12*1024*1024){toast(`${f.name} is larger than 12 MB.`);bad++;continue}
+  try{const url=await compress(f);const id='ph_'+uid();PH.set(id,url);const ok=await idb.put(id,url);if(!ok)toast('Photos can only be kept until you close this page in this browser.');draft.photos.push(id)}catch(e){toast(e&&e.message?e.message:`Couldn't read ${f.name}.`);bad++}
+ }
+ errs={};saveDraft();renderStep();
+}
+async function compress(f){
+ const src=URL.createObjectURL(f);
+ try{const img=await new Promise((res,rej)=>{const i=new Image();i.onload=()=>res(i);i.onerror=()=>rej(new Error(`Couldn't read ${f.name}.`));i.src=src});
+  if(img.naturalWidth<400&&img.naturalHeight<400)throw new Error(`${f.name} is too small. Use photos at least 400 px wide.`);
+  const s=Math.min(1,1600/Math.max(img.naturalWidth,img.naturalHeight)),c=document.createElement('canvas');c.width=Math.round(img.naturalWidth*s);c.height=Math.round(img.naturalHeight*s);c.getContext('2d').drawImage(img,0,0,c.width,c.height);return c.toDataURL('image/jpeg',.8)}
+ finally{URL.revokeObjectURL(src)}
+}
+
+/* ---------- dashboard ---------- */
+const stc=s=>`<span class="stc ${s}">${esc(STATUS[s]||s.charAt(0).toUpperCase()+s.slice(1))}</span>`;
+const perf=p=>{const v=db.views.filter(x=>x.id===p.id),s=Object.values(db.favs).filter(a=>a.includes(p.id)).length;return{v:v.length,v30:v.filter(x=>Date.now()-x.ts<30*864e5).length,s,e:db.enquiries.filter(x=>x.pid===p.id).length,vr:db.visits.filter(x=>x.pid===p.id).length}};
+function viewDash(app){
+ if(!me){app.innerHTML=gate('Sign in to see your dashboard','Saved homes, enquiries, visits and your listings live here.');return}
+ const u=db.users[me],mine=db.listings.filter(p=>p.owner===me),rec=db.enquiries.filter(e=>e.to===me),sent=db.enquiries.filter(e=>e.from===me),vrec=db.visits.filter(v=>v.to===me),vsent=db.visits.filter(v=>v.from===me),sv=favs().map(byId).filter(Boolean);
+ const nNew=rec.filter(e=>e.status==='new').length,nVis=vrec.filter(v=>v.status==='requested').length;
+ const tabs=[['overview','Overview',0],['listings','My listings',0],['enquiries','Enquiries',nNew],['visits','Visits',nVis],['saved','Saved',0],['account','Account',0]];
+ let h='';
+ if(dashTab==='overview'){
+  const v30=mine.reduce((a,p)=>a+perf(p).v30,0);
+  h=`<div class="stats"><div><b>${mine.length}</b><small>Total listings</small></div><div><b>${mine.filter(p=>p.status==='active').length}</b><small>Live</small></div><div><b>${mine.filter(p=>p.status==='pending').length}</b><small>In review</small></div><div><b>${rec.length}</b><small>Enquiries received</small></div><div><b>${vrec.length}</b><small>Visit requests</small></div><div><b>${v30}</b><small>Listing views, 30 days</small></div></div>
+  <div class="fr" style="align-items:start"><div><h2 class="sub">Needs your reply</h2>${rec.filter(e=>e.status==='new').slice(0,4).map(e=>enqCard(e,true)).join('')||'<div class="empty"><h3>Nothing waiting</h3><p>New enquiries for your listings show up here.</p></div>'}</div>
+  <div><h2 class="sub">Your activity</h2><table class="t"><tbody><tr><td>Saved homes</td><td class="n">${sv.length}</td></tr><tr><td>Enquiries sent</td><td class="n">${sent.length}</td></tr><tr><td>Replies received</td><td class="n">${sent.filter(e=>e.reply).length}</td></tr><tr><td>Visits requested</td><td class="n">${vsent.length}</td></tr><tr><td>Visits confirmed</td><td class="n">${vsent.filter(v=>v.status==='confirmed').length}</td></tr></tbody></table>${mine.length?'':`<div class="empty" style="margin-top:16px"><h3>List your home for free</h3><p>Tenants and buyers reach you directly.</p><a class="btn pri" href="#post">Post property</a></div>`}</div></div>`;
+ }else if(dashTab==='listings'){
+  h=mine.length?`<div class="lst">${mine.map(p=>{const f=perf(p),act=[];
+   act.push(`<a class="btn sm" href="#p-${p.id}">View</a>`);
+   if(['active','pending','rejected'].includes(p.status))act.push(`<a class="btn sm" href="#edit-${p.id}">Edit</a>`);
+   if(p.status==='active'){act.push(`<button class="btn sm" data-act="mark" data-id="${p.id}">Mark ${p.type==='rent'?'rented':'sold'}</button>`,`<button class="btn sm" data-act="reconfirm" data-id="${p.id}">${ic('refresh')} Still available</button>`)}
+   if(['rented','sold','removed'].includes(p.status))act.push(`<button class="btn sm" data-act="relist" data-id="${p.id}">Relist</button>`);
+   if(p.status!=='removed')act.push(`<button class="btn sm danger" data-act="remove" data-id="${p.id}">Remove</button>`);
+   return `<div class="li"><img src="${cover(p)}" alt=""><div><h3><a href="#p-${p.id}">${esc(p.title)}</a></h3><p class="meta">${stc(p.status)} ${p.demo?'<span class="stc">Demo</span>':''} · ${esc(p.locality)} · ${p.type==='rent'?inr(p.price)+'/month':compact(p.price)} · confirmed ${ago(p.confirmed)}</p>${p.status==='rejected'?`<p class="err small" style="color:var(--bad);margin:0 0 8px">Rejected: ${esc(p.reason||'no reason given')}. Edit and resubmit.</p>`:''}${p.status==='pending'?'<p class="small mut" style="margin:0 0 8px">Waiting for review. Not visible to others yet.</p>':''}<div class="perf"><span><b>${f.v30}</b> views (30 days)</span><span><b>${f.s}</b> saves</span><span><b>${f.e}</b> enquiries</span><span><b>${f.vr}</b> visit requests</span></div></div><div class="acts">${act.join('')}</div></div>`}).join('')}</div>`:`<div class="empty"><h3>You haven't listed anything yet</h3><p>Posting is free and takes about five minutes.</p><a class="btn pri" href="#post">Post property</a></div>`;
+ }else if(dashTab==='enquiries'){
+  h=`<h2 class="sub">Received for your listings</h2><div class="lst">${rec.map(e=>enqCard(e,true)).join('')||'<div class="empty"><p>No enquiries yet.</p></div>'}</div><h2 class="sub">Sent by you</h2><div class="lst">${sent.map(e=>enqCard(e,false)).join('')||'<div class="empty"><p>You haven\'t contacted any owners yet.</p></div>'}</div>`;
+ }else if(dashTab==='visits'){
+  h=`<h2 class="sub">Requests for your listings</h2><div class="lst">${vrec.map(v=>visCard(v,true)).join('')||'<div class="empty"><p>No visit requests yet.</p></div>'}</div><h2 class="sub">Visits you requested</h2><div class="lst">${vsent.map(v=>visCard(v,false)).join('')||'<div class="empty"><p>You haven\'t requested any visits.</p></div>'}</div>`;
+ }else if(dashTab==='saved'){
+  h=sv.length?`<div class="grid">${sv.map(p=>p.status==='active'?card(p):`<div class="empty"><h3>${esc(p.title)}</h3><p>No longer available (${STATUS[p.status].toLowerCase()}).</p><button class="btn sm" data-act="fav" data-id="${p.id}">Remove</button></div>`).join('')}</div>`:`<div class="empty"><h3>No saved homes yet</h3><p>Tap the heart on any home to keep it here.</p><a class="btn pri" href="#search">Browse homes</a></div>`;
+ }else{
+  const vs=u.verify;
+  h=`<div class="acc-f"><form class="fs" data-form="profile"><h2>Profile</h2><div class="fld"><label for="an">Full name</label><input id="an" name="name" value="${esc(u.name)}" maxlength="60" required></div><div class="fld"><label for="aph">Phone<span class="priv">${ic('eye')} Private</span></label><input id="aph" name="phone" type="tel" value="${esc(u.phone)}" placeholder="Never shown publicly"></div><div class="fa"><button class="btn pri">Save profile</button></div></form>
+  <div class="fs"><h2>Owner verification</h2><p style="margin:0">Status: ${stc(vs==='none'?'not requested':vs)}</p><p class="mut small" style="margin:0">Verified owners get a badge on their listings. Our team reviews requests by hand; we never ask for government ID documents in this version.</p>${vs==='none'||vs==='rejected'?`<form data-form="verify" style="display:grid;gap:10px"><textarea name="note" maxlength="500" style="min-height:80px" placeholder="Tell us how you own or manage the property"></textarea><div class="fa"><button class="btn">Request verification</button></div></form>`:''}</div>
+  <div class="reset"><button class="btn" data-act="signout">${ic('logout')} Sign out</button> <button class="btn danger" data-act="reset">Reset prototype data</button></div></div>`;
+ }
+ app.innerHTML=`<div class="wrap dash"><div class="dash-h"><div><p class="mut small" style="margin:0">Signed in as ${esc(u.name)}</p><h1>Dashboard</h1></div><a class="btn pri" href="#post">${ic('plus')} Post property</a></div><div class="tabs" role="tablist">${tabs.map(([k,l,n])=>`<button role="tab" aria-selected="${dashTab===k}" data-act="tab" data-t="${k}">${l}${n?`<span class="cnt">${n}</span>`:''}</button>`).join('')}</div>${h}</div>`;
+}
+function enqCard(e,owner){
+ const p=byId(e.pid),who=owner?db.users[e.from]?.name:first(e.to);
+ return `<div class="msg"><div class="msg-h"><span>${p?`<a href="#p-${p.id}">${esc(p.title)}</a>`:'Listing removed'}<br><span class="small mut">${owner?'From '+esc(who):'To '+esc(who)} · ${ago(e.ts)}${owner&&e.phone?' · Phone '+esc(e.phone):''}</span></span>${stc(e.status)}</div><q>${esc(e.msg)}</q>${e.reply?`<div class="rep"><b class="small">${owner?'Your reply':esc(first(e.to))+' replied'}</b><br>${esc(e.reply)}</div>`:''}
+ ${owner&&e.status!=='closed'?`<form data-form="reply" data-id="${e.id}"><textarea name="reply" maxlength="1000" style="min-height:70px" placeholder="Write a reply. You can share your number here if you want to." aria-label="Reply"></textarea><div class="row"><button class="btn sm pri">${e.reply?'Send another reply':'Send reply'}</button><button type="button" class="btn sm" data-act="enq-close" data-id="${e.id}">Close</button></div></form>`:''}
+ ${!owner&&e.status!=='closed'?`<div class="row"><button class="btn sm" data-act="enq-close" data-id="${e.id}">Withdraw</button></div>`:''}</div>`;
+}
+const SLOT={morning:'morning',afternoon:'afternoon',evening:'evening'};
+function visCard(v,owner){
+ const p=byId(v.pid);
+ return `<div class="msg"><div class="msg-h"><span>${p?`<a href="#p-${p.id}">${esc(p.title)}</a>`:'Listing removed'}<br><span class="small mut">${owner?'From '+esc(db.users[v.from]?.name):'With '+esc(first(v.to))} · ${fmtDate(v.date)}, ${SLOT[v.slot]}${owner&&v.phone?' · Phone '+esc(v.phone):''}</span></span>${stc(v.status)}</div>${v.note?`<q>${esc(v.note)}</q>`:''}
+ <div class="row">${owner&&v.status==='requested'?`<button class="btn sm pri" data-act="vis" data-s="confirmed" data-id="${v.id}">Confirm</button><button class="btn sm" data-act="vis" data-s="declined" data-id="${v.id}">Decline</button>`:''}${owner&&v.status==='confirmed'?`<button class="btn sm" data-act="vis" data-s="completed" data-id="${v.id}">Mark completed</button>`:''}${!owner&&['requested','confirmed'].includes(v.status)?`<button class="btn sm" data-act="vis" data-s="cancelled" data-id="${v.id}">Cancel request</button>`:''}</div></div>`;
+}
+
+/* ---------- admin ---------- */
+const logA=(action,target,reason)=>{db.log.unshift({ts:Date.now(),by:me,action,target,reason:reason||''})};
+function viewAdmin(app){
+ if(!isAdmin()){app.innerHTML=`<div class="wrap pagecenter"><h1>Admins only</h1><p class="mut">Sign in with the Site Admin sample account to moderate listings.</p><button class="btn pri" data-act="signin-open">Switch account</button></div>`;return}
+ const pend=db.listings.filter(p=>p.status==='pending'),reps=db.reports.filter(r=>r.status==='open'),ver=Object.entries(db.users).filter(([,u])=>u.verify==='pending');
+ const tabs=[['queue','Review queue',pend.length],['reports','Reports',reps.length],['verify','Verification',ver.length],['users','Users',0],['all','All listings',0],['log','Log',0]];
+ let h='';
+ if(adminTab==='queue'){
+  h=pend.length?`<div class="lst">${pend.map(p=>`<div class="li"><img src="${cover(p)}" alt=""><div><h3><a href="#p-${p.id}">${esc(p.title)}</a></h3><p class="meta">${esc(db.users[p.owner]?.name)} · submitted ${ago(p.created)} · ${p.type==='rent'?inr(p.price)+'/month':compact(p.price)} · ${bhkL(p)} · ${p.area} sq ft</p><p class="small" style="margin:0"><b>Private address:</b> ${esc(p.priv?.unit?p.priv.unit+', ':'')}${esc(p.priv?.address||'–')}, ${esc(p.locality)} ${esc(p.pin)}<br><b>Pin:</b> ${p.priv?.lat?.toFixed(5)}, ${p.priv?.lng?.toFixed(5)} · ${p.exact?'exact location shared':'approximate on public map'} · ${p.photos.length} photos</p></div><div class="acts"><button class="btn sm pri" data-act="approve" data-id="${p.id}">${ic('check')} Approve</button><button class="btn sm danger" data-act="reject" data-id="${p.id}">Reject</button></div></div>`).join('')}</div>`:'<div class="empty"><h3>Queue is clear</h3><p>New and edited listings wait here before going live.</p></div>';
+ }else if(adminTab==='reports'){
+  h=db.reports.length?`<div class="lst">${db.reports.map(r=>{const p=byId(r.pid);return `<div class="msg"><div class="msg-h"><span>${p?`<a href="#p-${p.id}">${esc(p.title)}</a>`:'Listing deleted'} <span class="small mut">· ${p?stc(p.status):''}</span><br><span class="small mut">${esc(r.reasonL)} · by ${esc(db.users[r.from]?.name)} · ${ago(r.ts)}</span></span>${stc(r.status)}</div>${r.details?`<q>${esc(r.details)}</q>`:''}${r.status==='open'?`<div class="row"><button class="btn sm danger" data-act="rep-remove" data-id="${r.id}">Remove listing</button><button class="btn sm" data-act="rep" data-s="resolved" data-id="${r.id}">Mark resolved</button><button class="btn sm" data-act="rep" data-s="dismissed" data-id="${r.id}">Dismiss</button></div>`:''}</div>`}).join('')}</div>`:'<div class="empty"><h3>No reports</h3><p>Listings reported by users appear here.</p></div>';
+ }else if(adminTab==='verify'){
+  h=ver.length?`<div class="lst">${ver.map(([k,u])=>`<div class="msg"><div class="msg-h"><span><b>${esc(u.name)}</b><br><span class="small mut">Requested ${u.verifyTs?ago(u.verifyTs):''} · ${db.listings.filter(p=>p.owner===k).length} listings</span></span>${stc('pending')}</div>${u.verifyNote?`<q>${esc(u.verifyNote)}</q>`:''}<div class="row"><button class="btn sm pri" data-act="ver" data-s="verified" data-u="${k}">Verify owner</button><button class="btn sm" data-act="ver" data-s="rejected" data-u="${k}">Reject</button></div></div>`).join('')}</div>`:'<div class="empty"><h3>No pending requests</h3></div>';
+ }else if(adminTab==='users'){
+  h=`<table class="t stack"><thead><tr><th>Name</th><th>Role</th><th>Verification</th><th>Listings</th><th>Status</th><th></th></tr></thead><tbody>${Object.entries(db.users).map(([k,u])=>`<tr><td>${esc(u.name)}</td><td>${u.role==='admin'?'Admin':'Member'}</td><td>${esc(u.verify)}</td><td class="n">${db.listings.filter(p=>p.owner===k).length}</td><td>${u.suspended?stc('suspended'):'Active'}</td><td>${k===me?'<span class="mut small">You</span>':`<button class="btn sm${u.suspended?'':' danger'}" data-act="suspend" data-u="${k}">${u.suspended?'Restore':'Suspend'}</button>`}</td></tr>`).join('')}</tbody></table><p class="mut small">Suspended members cannot post, edit or contact owners, and their listings are hidden from search.</p>`;
+ }else if(adminTab==='all'){
+  h=`<table class="t stack"><thead><tr><th>Listing</th><th>Owner</th><th>Status</th><th>Price</th><th></th></tr></thead><tbody>${db.listings.map(p=>`<tr><td><a href="#p-${p.id}">${esc(p.title)}</a><br><span class="small mut">${esc(p.locality)}${p.demo?' · demo':''}</span></td><td>${esc(db.users[p.owner]?.name)}</td><td>${stc(p.status)}</td><td class="n">${p.type==='rent'?inr(p.price)+'/mo':compact(p.price)}</td><td>${p.status!=='removed'?`<button class="btn sm danger" data-act="adm-remove" data-id="${p.id}">Remove</button>`:''}</td></tr>`).join('')}</tbody></table>`;
+ }else{
+  h=db.log.length?`<table class="t stack"><thead><tr><th>When</th><th>Action</th><th>Target</th><th>Reason</th></tr></thead><tbody>${db.log.map(l=>`<tr><td>${new Date(l.ts).toLocaleString('en-IN',{dateStyle:'medium',timeStyle:'short'})}</td><td>${esc(l.action)}</td><td>${esc(l.target)}</td><td>${esc(l.reason)}</td></tr>`).join('')}</tbody></table>`:'<div class="empty"><p>No moderation actions yet.</p></div>';
+ }
+ app.innerHTML=`<div class="wrap dash"><div class="dash-h"><div><p class="mut small" style="margin:0">Moderation</p><h1>Admin</h1></div></div><div class="tabs" role="tablist">${tabs.map(([k,l,n])=>`<button role="tab" aria-selected="${adminTab===k}" data-act="atab" data-t="${k}">${l}${n?`<span class="cnt">${n}</span>`:''}</button>`).join('')}</div>${h}<p class="mut small" style="margin-top:24px">In this prototype, admin access is checked in the page. The production build enforces it in the database with row-level security.</p></div>`;
+}
+function removeModal(p,after){openModal(`<h2 id="dlg-t">Remove listing</h2><p class="mut" style="margin:0">${esc(p.title)}</p><form data-form="adm-remove" data-id="${p.id}"><div class="fld"><label for="rmr">Reason</label><select id="rmr" name="reason"><option>Fraudulent listing</option><option>Duplicate listing</option><option>Posted by a broker</option><option>No longer available</option><option>Breaks listing rules</option></select></div><div class="fa"><button type="button" class="btn" data-act="close">Cancel</button><button class="btn danger">Remove listing</button></div></form>`);pendingRemove=after||null}
+let pendingRemove=null;
+
+/* ---------- routing ---------- */
+function go(h){if(location.hash.slice(1)===h)render();else location.hash=h}
+function render(anim=true){
+ const h=location.hash.slice(1)||'home';
+ maps.forEach(m=>m.destroy());maps=[];smap=null;sel=null;menuOpen=false;
+ $('#modal').innerHTML='';document.body.classList.remove('show-map');
+ renderHeader(h);const app=$('#app');
+ if(h==='search')viewSearch(app);else if(h.startsWith('p-'))viewDetail(app,h.slice(2));else if(h==='post')viewPost(app,null);else if(h.startsWith('edit-'))viewPost(app,h.slice(5));else if(h==='dashboard')viewDash(app);else if(h==='admin')viewAdmin(app);else viewHome(app);
+ const app2=$('#app');app2.classList.remove('enter');if(anim){void app2.offsetWidth;app2.classList.add('enter')}
+ const t={search:'Find homes',post:'Post property',dashboard:'Dashboard',admin:'Admin',edit:'Edit listing'}[h.split('-')[0]];
+ document.title=h.startsWith('p-')&&byId(h.slice(2))?byId(h.slice(2)).title+' · Property Beka Guru':(t?t+' · ':'')+'Property Beka Guru';
+}
+const rerender=()=>{const y=scrollY;render(false);scrollTo(0,y)};
+
+/* ---------- locality autocomplete ---------- */
+let sugI=-1;
+function sugOpen(inp){
+ const id=inp.id,ul=$('#'+id+'-l'),q=inp.value.trim().toLowerCase();
+ const m=LOC.filter(L=>!q||L.n.toLowerCase().includes(q)||L.pin.startsWith(q));sugI=-1;
+ ul.innerHTML=m.map((L,i)=>`<li role="option" id="${id}-o${i}" data-act="sug" data-for="${id}" data-n="${L.n}" aria-selected="false">${L.n}<small>${L.pin}</small></li>`).join('')+`<li class="sf" aria-hidden="true">${m.length?'Built-in localities in this prototype. The full build uses Google Places.':'No built-in locality matches. Press Enter to search the text.'}</li>`;
+ ul.hidden=false;inp.setAttribute('aria-expanded','true');
+}
+function sugClose(id){const ul=$('#'+id+'-l');if(ul){ul.hidden=true;ul.innerHTML=''}const i=$('#'+id);if(i){i.setAttribute('aria-expanded','false');i.removeAttribute('aria-activedescendant')}}
+function chooseLoc(id,name){
+ const L=LOC.find(l=>l.n.toLowerCase()===String(name).trim().toLowerCase())||null;
+ const inp=$('#'+id);if(inp&&L)inp.value=L.n;sugClose(id);
+ if(id==='sq'){F.q=L?L.n:String(name).trim();F.center=L?{lat:L.lat,lng:L.lng}:null;F.bbox=null;sel=null;refreshSearch(true)}
+ else if(id==='pq'){if(L){draft.locality=L.n;if(!draft.pin){draft.pin=L.pin;const pi=$('#f-pin');if(pi)pi.value=L.pin}const pm=maps.find(m=>m.isPick);if(pm)pm.focus(draft.lat!=null&&km({lat:draft.lat,lng:draft.lng},L)<3?draft.lat:L.lat,draft.lat!=null&&km({lat:draft.lat,lng:draft.lng},L)<3?draft.lng:L.lng,14)}else draft.locality=String(name).trim();saveDraft()}
+}
+
+/* ---------- events ---------- */
+const A={
+ nav:el=>{F={...F,listing:el.dataset.v,min:0,max:0,bbox:null};go('search')},
+ 'signin-open':()=>openSignIn(),switch:()=>{menuOpen=false;openSignIn()},
+ signin:el=>{me=el.dataset.u;LS.set('me',me);draft=null;editId=null;closeModal();toast('Signed in as '+db.users[me].name);rerender()},
+ signout:()=>{me=null;LS.del('me');draft=null;editId=null;toast('Signed out');go('home')},
+ menu:()=>{menuOpen=!menuOpen;$('.menu')?.classList.toggle('open',menuOpen);$('[data-act=menu]')?.setAttribute('aria-expanded',String(menuOpen))},
+ 'menu-x':()=>{menuOpen=false},
+ close:()=>closeModal(),
+ 'confirm-ok':()=>{const f=pendingConfirm;pendingConfirm=null;closeModal();if(f)f()},
+ 'tab-saved':()=>{if(!requireMe('Sign in to see your saved homes.'))return;dashTab='saved';go('dashboard')},
+ tab:el=>{dashTab=el.dataset.t;LS.set('dashTab',dashTab);if(location.hash!=='#dashboard')return;rerender()},
+ atab:el=>{adminTab=el.dataset.t;rerender()},
+ fav:el=>{const id=el.dataset.id;if(!requireMe('Sign in to save homes. Saved homes stay in your account.'))return;const L=favs(),i=L.indexOf(id);if(i>=0)L.splice(i,1);else L.unshift(id);save();const on=i<0;$$(`[data-act="fav"][data-id="${id}"]`).forEach(b=>{b.classList.toggle('on',on);b.classList.remove('beat');if(on){void b.offsetWidth;b.classList.add('beat')}b.setAttribute('aria-pressed',String(on));const s=b.querySelector('span');if(s)s.textContent=on?'Saved':'Save'});toast(on?'Saved. Find it under Saved in your dashboard.':'Removed from saved homes');if(location.hash==='#dashboard')rerender()},
+ share:()=>{const u=location.href;const done=()=>toast('Link copied');try{navigator.clipboard.writeText(u).then(done,()=>openModal(`<h2 id="dlg-t">Share this home</h2><p class="mut" style="margin:0">Copy this link:</p><input readonly value="${esc(u)}" onfocus="this.select()">`))}catch(e){openModal(`<h2 id="dlg-t">Share this home</h2><input readonly value="${esc(u)}">`)}},
+ enquire:el=>{const p=byId(el.dataset.id);if(!requireMe('Sign in to contact owners. Your email and phone stay private.'))return;if(p.owner===me)return toast('This is your own listing.');enquireModal(p)},
+ visit:el=>{const p=byId(el.dataset.id);if(!requireMe('Sign in to request a visit.'))return;if(p.owner===me)return toast('This is your own listing.');visitModal(p)},
+ report:el=>{if(!requireMe('Sign in to report a listing.'))return;reportModal(byId(el.dataset.id))},
+ gal:el=>{const g=$('#gal');g.scrollBy({left:+el.dataset.d*g.firstElementChild.clientWidth,behavior:'smooth'})},
+ hlisting:el=>{homeListing=el.dataset.v;$$('#hseg button').forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.v===homeListing)));$('#hbud').innerHTML=budgetOpts(homeListing)},
+ goloc:el=>{const L=LOC.find(l=>l.n===el.dataset.n);F={...f0(),listing:homeListing,q:L.n,center:{lat:L.lat,lng:L.lng}};go('search')},
+ listing:el=>{F.listing=el.dataset.v;F.min=0;F.max=0;sel=null;refreshSearch(!F.bbox);renderHeader('search')},
+ bhk:el=>{const b=+el.dataset.v,i=F.bhk.indexOf(b);if(i>=0)F.bhk.splice(i,1);else F.bhk.push(b);refreshSearch(false)},
+ filters:()=>filtersModal(),
+ commute:()=>commuteModal(),
+ 'commute-clear':()=>{F.work='';F.maxc=0;if(F.sort==='commute')F.sort='relevance';LS.set('filters',{...F,bbox:null});closeModal();if(smap)refreshSearch(false);else rerender()},
+ 'filters-reset':()=>{Object.assign(F,{min:0,max:0,bhk:[],ptype:[],furn:[],amin:0,amax:0,amen:[],avail:''});closeModal();refreshSearch(false)},
+ unchip:el=>{const k=el.dataset.k;if(k==='bbox'){F.bbox=null;refreshSearch(true);return}if(k==='q'){F.q='';F.center=null;const i=$('#sq');if(i)i.value='';refreshSearch(true);return}if(k==='work'){F.work='';F.maxc=0;if(F.sort==='commute')F.sort='relevance';refreshSearch(false);return}if(k==='area'){F.amin=0;F.amax=0}else if(k==='avail')F.avail='';else F[k]=[];refreshSearch(false)},
+ clearall:()=>{F={...f0(),listing:F.listing,sort:F.sort};const i=$('#sq');if(i)i.value='';sel=null;refreshSearch(true)},
+ area:()=>{F.bbox=smap.bounds();F.center=null;F.q='';const i=$('#sq');if(i)i.value='';refreshSearch(false)},
+ mtoggle:el=>{const on=document.body.classList.toggle('show-map');el.innerHTML=on?ic('list')+' List':ic('map')+' Map'},
+ showmap:el=>selectProperty(el.dataset.id),
+ closeprev:()=>selectIds(null),
+ prevlist:()=>{sel.id=null;renderPreview()},
+ prevpick:el=>{sel.id=el.dataset.id;smap.setSel(sel.id);renderPreview()},
+ sug:el=>chooseLoc(el.dataset.for,el.dataset.n),
+ goto:el=>{const i=+el.dataset.i;if(i<=step||i<5)stepGo(i)},
+ pback:()=>{if(step>0)stepGo(step-1)},
+ pnext:()=>pnext(),
+ 'pin-loc':()=>{const L=LOC.find(l=>l.n.toLowerCase()===String(draft.locality).trim().toLowerCase());if(!L){toast('Choose a locality from the list first, or click the map.');return}draft.lat=L.lat;draft.lng=L.lng;const pm=maps.find(m=>m.isPick);if(pm){pm.pick={lat:L.lat,lng:L.lng};pm.focus(L.lat,L.lng,16)}$('#coords').textContent=`Pin at ${L.lat.toFixed(5)}, ${L.lng.toFixed(5)}. Now drag it onto your building.`;saveDraft()},
+ samples:()=>{const s=Math.floor(Math.random()*900)+100,k=['tower','living','bedroom','kitchen'].filter((_,i)=>draft.photos.length+i<10);k.forEach(x=>draft.photos.push(`sample:${s}:${x}`));errs={};saveDraft();renderStep()},
+ 'ph-move':el=>{const i=+el.dataset.i,j=i+ +el.dataset.d,a=draft.photos;if(j<0||j>=a.length)return;[a[i],a[j]]=[a[j],a[i]];saveDraft();renderStep()},
+ 'ph-cover':el=>{const a=draft.photos,[m]=a.splice(+el.dataset.i,1);a.unshift(m);saveDraft();renderStep()},
+ 'ph-del':el=>{draft.photos.splice(+el.dataset.i,1);saveDraft();renderStep()},
+ mark:el=>{const p=byId(el.dataset.id);p.status=p.type==='rent'?'rented':'sold';save();toast(`Marked as ${p.status}. It no longer appears in search.`);rerender()},
+ reconfirm:el=>{byId(el.dataset.id).confirmed=Date.now();save();toast('Thanks. Tenants now see it was confirmed today.');rerender()},
+ relist:el=>{const p=byId(el.dataset.id);p.status='pending';p.confirmed=Date.now();save();toast('Relisted. It goes live again after review.');rerender()},
+ remove:el=>{const p=byId(el.dataset.id);confirmBox('Remove this listing?',`"${p.title}" will be taken out of search. Enquiry history is kept, and you can relist it later.`,'Remove listing',()=>{p.status='removed';save();toast('Listing removed.');rerender()},true)},
+ 'enq-close':el=>{const e=db.enquiries.find(x=>x.id===el.dataset.id);e.status='closed';save();rerender()},
+ vis:el=>{const v=db.visits.find(x=>x.id===el.dataset.id),s=el.dataset.s,ownerOk=v.to===me&&['confirmed','declined','completed'].includes(s),reqOk=v.from===me&&s==='cancelled';if(!ownerOk&&!reqOk)return;v.status=s;save();toast('Visit '+s+'.');rerender()},
+ approve:el=>{if(!isAdmin())return;const p=byId(el.dataset.id);p.status='active';p.reason='';p.confirmed=Date.now();logA('Approved listing',p.title);save();toast('Approved. It is now live in search and on the map.');rerender()},
+ reject:el=>{if(!isAdmin())return;const p=byId(el.dataset.id);openModal(`<h2 id="dlg-t">Reject listing</h2><p class="mut" style="margin:0">${esc(p.title)}. The owner sees your reason and can fix and resubmit.</p><form data-form="reject" data-id="${p.id}"><div class="fld"><label for="rj">Reason</label><textarea id="rj" name="reason" maxlength="300" required style="min-height:80px" placeholder="For example, photos don't show the property"></textarea></div><div class="fa"><button type="button" class="btn" data-act="close">Cancel</button><button class="btn danger">Reject listing</button></div></form>`)},
+ rep:el=>{if(!isAdmin())return;const r=db.reports.find(x=>x.id===el.dataset.id);r.status=el.dataset.s;logA('Report '+r.status,byId(r.pid)?.title||r.pid,r.reasonL);save();rerender()},
+ 'rep-remove':el=>{if(!isAdmin())return;const r=db.reports.find(x=>x.id===el.dataset.id),p=byId(r.pid);if(!p)return;removeModal(p,()=>{db.reports.filter(x=>x.pid===p.id&&x.status==='open').forEach(x=>x.status='resolved')})},
+ 'adm-remove':el=>{if(!isAdmin())return;removeModal(byId(el.dataset.id))},
+ ver:el=>{if(!isAdmin())return;const u=db.users[el.dataset.u];u.verify=el.dataset.s;logA(el.dataset.s==='verified'?'Verified owner':'Rejected verification',u.name);save();rerender()},
+ suspend:el=>{if(!isAdmin())return;const k=el.dataset.u,u=db.users[k];if(k===me)return;u.suspended=!u.suspended;logA(u.suspended?'Suspended user':'Restored user',u.name);save();rerender()},
+ reset:()=>confirmBox('Reset prototype data?','This clears your saved homes, enquiries, visits, posted listings and photos in this browser, and restores the 30 demo listings.','Reset data',async()=>{LS.del('db');LS.del('draft');LS.del('draftStep');LS.del('me');LS.del('filters');await idb.clear();PH.clear();db=seed();save();me=null;draft=null;editId=null;F={...f0()};toast('Prototype data reset.');go('home')},true)
+};
+const FORMS={
+ home:(fd,f)=>{const q=$('#hq').value.trim(),L=LOC.find(l=>l.n.toLowerCase()===q.toLowerCase())||(q?LOC.find(l=>l.n.toLowerCase().includes(q.toLowerCase())):null),[mn,mx]=String(fd.get('budget')||'0-0').split('-').map(Number),pt=fd.get('ptype');const wk=hubOf(String(fd.get('work')||''))?String(fd.get('work')):'';F={...f0(),listing:homeListing,q:L?L.n:q,center:L?{lat:L.lat,lng:L.lng}:null,min:mn||0,max:mx||0,ptype:pt?[pt]:[],work:wk,sort:wk&&!L?'commute':'relevance'};go('search')},
+ commute:(fd)=>{const w=String(fd.get('work')||''),m=+fd.get('maxc')||0;F.work=hubOf(w)?w:'';F.maxc=F.work&&[20,30,45,60].includes(m)?m:0;if(F.work&&F.sort==='relevance'&&!F.center)F.sort='commute';if(!F.work&&F.sort==='commute')F.sort='relevance';LS.set('filters',{...F,bbox:null});closeModal();if(smap)refreshSearch(false);else rerender();if(F.work)toast('Commute times now show to '+hubOf(F.work).n+'.')},
+ filters:(fd)=>{const n=k=>Math.max(0,parseInt(fd.get(k),10)||0);F.min=n('min');F.max=n('max');if(F.max&&F.min>F.max)[F.min,F.max]=[F.max,F.min];F.amin=n('amin');F.amax=n('amax');if(F.amax&&F.amin>F.amax)[F.amin,F.amax]=[F.amax,F.amin];F.bhk=fd.getAll('bhk').map(Number);F.ptype=fd.getAll('ptype').filter(k=>PTYPE[k]);F.furn=fd.getAll('furn').filter(k=>FURN[k]);F.amen=fd.getAll('amen').filter(k=>AMAP[k]);F.avail=['now','30'].includes(fd.get('avail'))?fd.get('avail'):'';closeModal();refreshSearch(false)},
+ enq:(fd,f)=>{if(fd.get('website'))return closeModal();if(!requireMe())return;const p=byId(f.dataset.id),msg=String(fd.get('msg')||'').trim(),ph=String(fd.get('phone')||'').trim();
+  if(!p||p.status!=='active')return ferr(f,'This home is no longer available.');if(msg.length<10)return ferr(f,'Write at least 10 characters.');if(ph&&!PHONE.test(ph))return ferr(f,'Enter a valid phone number, or leave it empty.');
+  if(recentBy(db.enquiries,'from')>=5)return ferr(f,"You've sent 5 enquiries in the last hour. Please wait a little before sending more.");
+  if(db.enquiries.some(e=>e.from===me&&e.pid===p.id&&e.status!=='closed'))return ferr(f,'You already have an open enquiry for this home. Check Enquiries in your dashboard.');
+  db.enquiries.unshift({id:uid(),pid:p.id,from:me,to:p.owner,msg,phone:ph,status:'new',reply:'',ts:Date.now()});save();closeModal();toast(`Sent to ${first(p.owner)}. Replies appear under Enquiries in your dashboard.`)},
+ visit:(fd,f)=>{if(fd.get('website'))return closeModal();if(!requireMe())return;const p=byId(f.dataset.id),d=String(fd.get('date')||''),slot=fd.get('slot'),ph=String(fd.get('phone')||'').trim();
+  if(!p||p.status!=='active')return ferr(f,'This home is no longer available.');if(!/^\d{4}-\d{2}-\d{2}$/.test(d)||d<addDays(1)||d>addDays(60))return ferr(f,'Pick a date between tomorrow and 60 days from now.');if(!SLOT[slot])return ferr(f,'Choose a time of day.');if(ph&&!PHONE.test(ph))return ferr(f,'Enter a valid phone number, or leave it empty.');
+  if(recentBy(db.visits,'from')>=5)return ferr(f,"You've sent 5 visit requests in the last hour. Please try again later.");
+  if(db.visits.some(v=>v.from===me&&v.pid===p.id&&['requested','confirmed'].includes(v.status)))return ferr(f,'You already have a visit request for this home.');
+  db.visits.unshift({id:uid(),pid:p.id,from:me,to:p.owner,date:d,slot,note:String(fd.get('note')||'').trim().slice(0,500),phone:ph,status:'requested',ts:Date.now()});save();closeModal();toast(`Visit request sent to ${first(p.owner)}.`)},
+ report:(fd,f)=>{if(!requireMe())return;const p=byId(f.dataset.id),sel=f.querySelector('select');if(recentBy(db.reports,'from')>=5)return ferr(f,'Too many reports in the last hour. Please try again later.');if(db.reports.some(r=>r.pid===p.id&&r.from===me&&r.status==='open'))return ferr(f,'You already reported this listing. Our team will review it.');
+  db.reports.unshift({id:uid(),pid:p.id,from:me,reason:fd.get('reason'),reasonL:sel.options[sel.selectedIndex].text,details:String(fd.get('details')||'').trim().slice(0,1000),status:'open',ts:Date.now()});save();closeModal();toast('Thanks. Our team will review this listing.')},
+ reply:(fd,f)=>{const e=db.enquiries.find(x=>x.id===f.dataset.id),t=String(fd.get('reply')||'').trim();if(!e||e.to!==me)return;if(t.length<2){toast('Write a reply first.');return}e.reply=e.reply?e.reply+'\n\n'+t:t;e.status='replied';e.replyTs=Date.now();save();toast('Reply sent.');rerender()},
+ reject:(fd,f)=>{if(!isAdmin())return;const r=String(fd.get('reason')||'').trim();if(r.length<5)return ferr(f,'Give the owner a reason of at least 5 characters.');const p=byId(f.dataset.id);p.status='rejected';p.reason=r;logA('Rejected listing',p.title,r);save();closeModal();toast('Listing rejected. The owner can fix and resubmit it.');rerender()},
+ 'adm-remove':(fd,f)=>{if(!isAdmin())return;const p=byId(f.dataset.id),r=String(fd.get('reason'));p.status='removed';p.reason=r;if(pendingRemove)pendingRemove();pendingRemove=null;db.reports.filter(x=>x.pid===p.id&&x.status==='open').forEach(x=>x.status='resolved');logA('Removed listing',p.title,r);save();closeModal();toast('Listing removed from search.');rerender()},
+ profile:(fd,f)=>{const n=String(fd.get('name')||'').trim(),ph=String(fd.get('phone')||'').trim();if(n.length<2)return toast('Enter your name.');if(ph&&!PHONE.test(ph))return toast('Enter a valid phone number, or leave it empty.');db.users[me].name=n.slice(0,60);db.users[me].phone=ph;save();toast('Profile saved.');rerender()},
+ verify:(fd)=>{const u=db.users[me];u.verify='pending';u.verifyNote=String(fd.get('note')||'').trim().slice(0,500);u.verifyTs=Date.now();save();toast('Verification requested. Our team will review it.');rerender()}
+};
+document.addEventListener('click',e=>{
+ const ov=e.target.closest('[data-ov]');if(ov&&e.target===ov){closeModal();return}
+ if(menuOpen&&!e.target.closest('.acct')){menuOpen=false;$('.menu')?.classList.remove('open')}
+ const a=e.target.closest('[data-act]');
+ if(a&&A[a.dataset.act]){if(a.tagName==='BUTTON'||a.dataset.act!=='tab')e.preventDefault();A[a.dataset.act](a,e);if(a.tagName==='A'&&a.dataset.act==='tab')go('dashboard');return}
+ const c=e.target.closest('.res .card');if(c&&!e.target.closest('a,button')){if(innerWidth>=900)selectProperty(c.dataset.card);else location.hash='p-'+c.dataset.card}
+ if(!e.target.closest('.loc-in'))$$('.sug:not([hidden])').forEach(u=>sugClose(u.id.slice(0,-2)));
+});
+document.addEventListener('submit',e=>{const f=e.target.closest('form[data-form]');if(!f)return;e.preventDefault();const fn=FORMS[f.dataset.form];if(fn)fn(new FormData(f),f)});
+document.addEventListener('input',e=>{
+ const t=e.target;
+ if(t.closest('.loc-in')&&t.tagName==='INPUT'){sugOpen(t);if(t.id==='pq'){draft.locality=t.value;saveDraft()}return}
+ if(t.dataset.d&&draft){const k=t.dataset.d;draft[k]=t.type==='checkbox'?t.checked:t.value;if(k==='bhk'||k==='baths'||k==='balconies')draft[k]=+t.value;
+  if(k==='price'){const pf=$('#pfmt');if(pf)pf.textContent=+t.value?(draft.type==='rent'?inr(t.value)+' per month':compact(+t.value)+' · '+inr(t.value)):''}
+  if(k==='pin')t.value=t.value.replace(/\D/g,'').slice(0,6),draft.pin=t.value;
+  saveDraft();return}
+ if(t.dataset.amen&&draft){const k=t.dataset.amen;draft.amen=draft.amen.filter(a=>a!==k);if(t.checked)draft.amen.push(k);saveDraft()}
+});
+document.addEventListener('change',e=>{
+ const t=e.target;
+ if(t.dataset.f2==='budget'){const [a,b]=(t.value||'0-0').split('-').map(Number);F.min=a||0;F.max=b||0;refreshSearch(false)}
+ else if(t.dataset.f2==='sort'){F.sort=t.value;refreshSearch(false)}
+ else if(t.dataset.d&&draft&&(t.type==='radio'||t.tagName==='SELECT'||t.type==='checkbox')){const k=t.dataset.d;draft[k]=t.type==='checkbox'?t.checked:t.value;if(['bhk','baths','balconies'].includes(k))draft[k]=+t.value;saveDraft()}
+ else if(t.dataset.amen&&draft){const k=t.dataset.amen;draft.amen=draft.amen.filter(a=>a!==k);if(t.checked)draft.amen.push(k);saveDraft()}
+});
+document.addEventListener('focusin',e=>{const t=e.target;if(t.closest&&t.closest('.loc-in')&&t.tagName==='INPUT')sugOpen(t)});
+document.addEventListener('keydown',e=>{
+ if(e.key==='Escape'){if($('#modal').innerHTML){closeModal();return}if(menuOpen){A.menu()}$$('.sug:not([hidden])').forEach(u=>sugClose(u.id.slice(0,-2)))}
+ const t=e.target;if(!(t.closest&&t.closest('.loc-in'))||t.tagName!=='INPUT')return;
+ const ul=$('#'+t.id+'-l'),opts=ul?$$('li[role=option]',ul):[];
+ if(e.key==='ArrowDown'||e.key==='ArrowUp'){if(ul.hidden)sugOpen(t);e.preventDefault();const o=$$('li[role=option]',ul);if(!o.length)return;sugI=(sugI+(e.key==='ArrowDown'?1:-1)+o.length)%o.length;o.forEach((x,i)=>x.setAttribute('aria-selected',String(i===sugI)));t.setAttribute('aria-activedescendant',o[sugI].id);o[sugI].scrollIntoView({block:'nearest'})}
+ else if(e.key==='Enter'){e.preventDefault();const pick=sugI>=0&&opts[sugI]?opts[sugI].dataset.n:(opts.length===1&&t.value.trim()?opts[0].dataset.n:t.value);if(t.id==='hq'){t.value=LOC.find(l=>l.n===pick)?pick:t.value;sugClose('hq');t.form&&t.form.requestSubmit();return}chooseLoc(t.id,pick)}
+});
+document.addEventListener('mouseover',e=>{if(!smap)return;const c=e.target.closest('.res .card');smap.setHov(c?c.dataset.card:null)});
+window.addEventListener('hashchange',()=>{render();window.scrollTo(0,0)});
+$('#bni-s').innerHTML=ic('search');$('#bni-h').innerHTML=ic('heart');$('#bni-p').innerHTML=ic('plus');$('#bni-u').innerHTML=ic('user');
+
+/* ---------- start ---------- */
+(async()=>{
+ db=LS.get('db',null);if(!db||db.v!==2||!Array.isArray(db.listings)){db=seed();save()}
+ me=LS.get('me',null);if(me&&!db.users[me])me=null;
+ F={...f0(),...LS.get('filters',{}),bbox:null};dashTab=LS.get('dashTab','overview');
+ await Promise.race([idb.open().then(()=>idb.loadAll()),new Promise(r=>setTimeout(r,1500))]);
+ render();
+})();
+}
+</script>
+<script>if('serviceWorker' in navigator&&location.protocol==='https:'){addEventListener('load',()=>navigator.serviceWorker.register('sw.js').catch(()=>{}))}</script>
+</body>
+</html>
