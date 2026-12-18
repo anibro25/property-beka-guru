@@ -210,6 +210,8 @@ textarea{padding:10px 12px;min-height:110px;resize:vertical;line-height:1.5}
 .mtiles{position:absolute;inset:0;overflow:hidden;pointer-events:none}
 .mtiles img{position:absolute;max-width:none;opacity:0;transition:opacity .25s;user-select:none;-webkit-user-drag:none}
 .mtiles img.ok{opacity:1}
+@media(prefers-color-scheme:dark){:root:not([data-theme=light]) .mtiles{filter:invert(1) hue-rotate(180deg) brightness(.92) contrast(.88) saturate(.7)}}
+:root[data-theme=dark] .mtiles{filter:invert(1) hue-rotate(180deg) brightness(.92) contrast(.88) saturate(.7)}
 .map.tiles-on .mlab{display:none}
 .map.tiles-on .msvg polyline,.map.tiles-on .msvg ellipse{display:none}
 .mlab span{position:absolute;transform:translate(-50%,-50%);font-size:12px;font-weight:600;color:color-mix(in srgb,var(--mut) 80%,transparent);white-space:nowrap;pointer-events:none;letter-spacing:.01em;text-shadow:0 0 3px var(--land),0 0 3px var(--land)}
@@ -754,13 +756,13 @@ class MapView{
  }
  tiles(W,H,z){
   if(!this.tl||TILES_OFF)return;
-  const Z=Math.max(10,Math.min(18,Math.round(Math.log2(974*z*360/256)))),n=2**Z,g0=this.geo(0,0),g1=this.geo(W,H);
+  const Z=Math.max(10,Math.min(19,Math.round(Math.log2(974*z*360/256)))),n=2**Z,g0=this.geo(0,0),g1=this.geo(W,H);
   const lx=l=>Math.floor((l+180)/360*n),ly=la=>{const r=la*Math.PI/180;return Math.floor((1-Math.log(Math.tan(r)+1/Math.cos(r))/Math.PI)/2*n)};
   const xl=x=>x/n*360-180,yl=y=>Math.atan(Math.sinh(Math.PI*(1-2*y/n)))*180/Math.PI;
   const x0=lx(g0.lng),x1=lx(g1.lng),y0=ly(g0.lat),y1=ly(g1.lat);if((x1-x0+1)*(y1-y0+1)>90)return;
-  const dark=document.documentElement.dataset.theme==='dark'||(document.documentElement.dataset.theme!=='light'&&matchMedia('(prefers-color-scheme: dark)').matches),style=dark?'dark_all':'light_all',r2=devicePixelRatio>1?'@2x':'',seen=new Set();
+  const style='osm',seen=new Set();
   for(let ty=y0;ty<=y1;ty++)for(let tx=x0;tx<=x1;tx++){const k=style+Z+'/'+tx+'/'+ty;seen.add(k);let im=this.tm.get(k);
-   if(!im){im=new Image();im.alt='';im.decoding='async';im.onload=()=>{im.classList.add('ok');if(!this.online){this.online=true;this.el.classList.add('tiles-on');this.note.innerHTML='&copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a> contributors &copy; <a href="https://carto.com/attributions">CARTO</a>'}};im.onerror=()=>{im.style.display='none'};im.src=`https://${'abcd'[(tx+ty)%4]}.basemaps.cartocdn.com/${style}/${Z}/${tx}/${ty}${r2}.png`;this.tl.appendChild(im);this.tm.set(k,im)}
+   if(!im){im=new Image();im.alt='';im.decoding='async';im.onload=()=>{im.classList.add('ok');if(!this.online){this.online=true;this.el.classList.add('tiles-on');this.note.innerHTML='&copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a> contributors'}};im.onerror=()=>{im.style.display='none'};im.referrerPolicy='strict-origin-when-cross-origin';im.src=`https://tile.openstreetmap.org/${Z}/${tx}/${ty}.png`;this.tl.appendChild(im);this.tm.set(k,im)}
    const [l,t]=this.scr(yl(ty),xl(tx)),[rr,b]=this.scr(yl(ty+1),xl(tx+1));im.style.left=l.toFixed(1)+'px';im.style.top=t.toFixed(1)+'px';im.style.width=(rr-l+.6).toFixed(1)+'px';im.style.height=(b-t+.6).toFixed(1)+'px'}
   for(const [k,im] of this.tm)if(!seen.has(k)){im.remove();this.tm.delete(k)}
  }
